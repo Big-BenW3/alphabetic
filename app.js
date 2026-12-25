@@ -295,3 +295,35 @@ document.addEventListener('click',event=>{
   case 'cancel-data':showInfo();break;
  }
 });
+document.addEventListener('input',event=>{
+ if(event.target.id==='reading-note'&&readerKey){if(event.target.value)data.notes[readerKey]=event.target.value;else delete data.notes[readerKey];persist();$('#note-status').textContent=storageAvailable?'Saved locally':'Session only — export to keep';}
+ if(event.target.id==='reflection'){const key=data.compare.join('|');if(event.target.value)data.reflections[key]=event.target.value;else delete data.reflections[key];persist();$('#reflection-status').textContent=storageAvailable?'Saved locally.':'Session only — export to keep.';}
+});
+$('#global-search').addEventListener('input',renderSearch);
+$('#global-search').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();$('#search-dialog').close();}});
+$('#search-button').addEventListener('click',openSearch);
+$('#theme-button').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';applyTheme();persist();});
+function setSidebar(open){const sidebar=$('.sidebar');sidebar.classList.toggle('open',open);sidebar.inert=innerWidth<=650&&!open;$('#menu-button').setAttribute('aria-expanded',String(open));if(open)$('.sidebar .primary-nav .active')?.focus({preventScroll:true});}
+$('#menu-button').addEventListener('click',()=>setSidebar(!$('.sidebar').classList.contains('open')));
+document.addEventListener('click',event=>{if(window.innerWidth<=650&&!event.target.closest('.sidebar')&&!event.target.closest('#menu-button'))setSidebar(false);});
+$('#about-button').addEventListener('click',()=>showInfo('about'));
+$('#settings-button').addEventListener('click',()=>showInfo());
+$('#offline-button').addEventListener('click',()=>showInfo());
+$('#reader').addEventListener('cancel',event=>{event.preventDefault();closeReader();});
+for(const dialog of $$('dialog'))dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom){if(dialog.id==='reader')closeReader();else dismissDialog(dialog);}});
+document.addEventListener('keydown',event=>{
+ if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.target.closest('input,textarea,select')&&!$$('dialog[open]').length){event.preventDefault();openSearch();}
+ if(event.key==='Escape'&&$('.sidebar.open')){setSidebar(false);$('#menu-button').focus({preventScroll:true});}
+ if(event.key==='Tab'&&window.innerWidth<=650&&$('.sidebar.open')&&!$$('dialog[open]').length){const controls=$$('a[href],button:not(:disabled)',$('.sidebar')),first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
+});
+let pendingImport=null;
+$('#import-file').addEventListener('change',async event=>{
+ const file=event.target.files[0];event.target.value='';if(!file)return;
+ try{
+  if(file.size>3*1024*1024)throw Error('This file is too large. Choose an Alphabetic JSON backup under 3 MB.');
+  pendingImport=validateData(JSON.parse(await file.text()));
+  $('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Review your backup.</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel import">×</button></div><p><strong>${esc(file.name)}</strong> contains ${pendingImport.bookmarks.length} bookmarks, ${pendingImport.learned.length} readings marked read, ${Object.keys(pendingImport.notes).length} notes, and ${pendingImport.sessions.length} practice results.</p><p>Importing replaces the current browser’s learning data. Export the current data first if you need both copies.</p><div class="button-row"><button class="button" id="confirm-import">Replace with this backup</button><button class="button secondary" data-action="export-data">Export current data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;
+  if(!$('#info-dialog').open)presentDialog($('#info-dialog'));
+  $('#confirm-import').addEventListener('click',()=>{data=pendingImport;pendingImport=null;state.quiz=null;applyTheme();persist();render();showInfo();toast('Backup imported.');});
+ }catch(error){toast('Import failed: '+(error instanceof SyntaxError?'The file is not valid JSON.':error.message));}
+});
