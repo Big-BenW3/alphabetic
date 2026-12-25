@@ -1,0 +1,12 @@
+{
+  "name": "alphabetic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline A–Z knowledge library across 13 fields, with three learning levels, cross-field connections, comparisons, quizzes, and a personal notebook.",
+  "scripts": {
+    "start": "python serve.py",
+    "test": "node tests/content.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:polish": "node tests/polish.cjs"
+  }
+}
