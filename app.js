@@ -96,3 +96,34 @@ function go(view,subject=state.subject,level=state.level,letter='all'){
 function levelTabs(level,kind='collection'){
  return `<div class="level-tabs" style="--level:${level}" role="group" aria-label="Learning level"><span class="level-indicator" aria-hidden="true"></span>${LEVELS.map((name,i)=>`<button data-${kind}-level="${i}" class="${i===level?'active':''}" aria-pressed="${i===level}">${name}</button>`).join('')}</div>`;
 }
+function renderNav(){
+ $('#subjects').innerHTML=SUBJECTS.map(s=>`<button data-subject="${s.id}" class="${s.id===state.subject&&state.view==='library'?'active':''}" ${s.id===state.subject&&state.view==='library'?'aria-current="page"':''}><span class="subject-symbol" aria-hidden="true">${icon(s.id)}</span>${s.name}</button>`).join('');
+ $$('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===state.view);if(button.dataset.view===state.view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+ $('#breadcrumb-current').textContent=state.view==='library'?subjectById.get(state.subject).name:({connections:'Connections',compare:'Compare',practice:'Practice',saved:'Saved'})[state.view];
+ updateCounts();
+}
+function card(c,level=state.level,showSubject=false){
+ const key=keyOf(c.id,level),saved=data.bookmarks.includes(key),compared=data.compare.includes(key),learned=data.learned.includes(key);
+ const excerpt=[c.core,c.example,c.depth][level];
+ return `<article class="entry-card" data-entry="${c.id}"><div class="card-top"><span class="letter-tile" aria-hidden="true">${c.letter}</span><div class="card-tools"><button data-compare="${key}" class="${compared?'selected':''}" aria-label="${compared?'Remove':'Add'} ${esc(c.title)} ${LEVELS[level]} ${compared?'from':'to'} comparison" aria-pressed="${compared}" title="Compare">◫</button><button data-save="${key}" class="${saved?'selected':''}" aria-label="${saved?'Unsave':'Save'} ${esc(c.title)} ${LEVELS[level]}" aria-pressed="${saved}" title="Save">${saved?'♥':'♡'}</button></div></div><button class="card-title" data-read="${key}">${esc(c.title)}</button><p>${esc(excerpt)}</p>${state.view==='saved'&&state.savedTab==='notes'&&data.notes[key]?`<p class="saved-note-preview">“${esc(data.notes[key])}”</p>`:''}<div class="card-bottom"><span>${showSubject?esc(subjectById.get(c.subject).name)+' · ':''}<span class="level-dot"></span>${LEVELS[level]}</span>${learned?'<span class="learned-badge">✓ Read</span>':`<button class="read-link" data-read="${key}" aria-label="Read ${esc(c.title)}">Explore ↗</button>`}</div></article>`;
+}
+const levelDescriptions=[
+ 'Build a clear mental model. Start with the idea, then see it in action.',
+ 'Put the model to work. Examine an example and explain the reasoning.',
+ 'Question the model. Investigate assumptions, edge cases, and limits.'
+];
+function renderLibrary(){
+ const subject=subjectById.get(state.subject),concepts=CONCEPTS.filter(c=>c.subject===state.subject&&(state.letter==='all'||c.letter===state.letter));
+ const count=data.learned.filter(k=>k.startsWith(state.subject+'-')&&k.endsWith(':'+state.level)).length;
+ const related=CONNECTIONS.find(c=>c.a.startsWith(state.subject+'-')||c.b.startsWith(state.subject+'-'))||CONNECTIONS[0];
+ const sa=subjectById.get(byId.get(related.a).subject),sb=subjectById.get(byId.get(related.b).subject);
+ return `<div class="intro-line"><p>A little further, every day.</p><span class="date-tag"><span class="online-dot"></span> Your whole library, offline</span></div>
+ <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><h1 id="hero-title">Follow your curiosity.<br>Find your next idea.</h1><p>From the first principles to the finer details.<br>A world of knowledge, connected from A to Z.</p><button class="hero-link" data-action="${data.last?'continue':'surprise'}">${data.last?'Continue your last reading':'Take me somewhere new'} <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="orb"></div><span class="art-asterisk">✳</span><span class="art-a">a</span><span class="art-chip">∑</span></div></section>
+ <div class="stats-strip"><span><b>13</b> fields to explore</span><span class="dot">•</span><span><b>338</b> connected concepts</span><span class="dot">•</span><span><b>3</b> depths of understanding</span><span class="right">All here. No internet needed.</span></div>
+ <section aria-labelledby="collection-title"><div class="section-heading"><div class="subject-heading"><span class="subject-emblem" style="background:${subject.color}" aria-hidden="true">${icon(subject.id)}</span><div><h2 id="collection-title">${subject.name}</h2><p>${subject.description}</p></div></div>${levelTabs(state.level)}</div>
+ <div class="collection-toolbar"><span class="collection-level-description">${levelDescriptions[state.level]}</span><span class="progress-pill">${count}/26 read <span class="progress-track"><i style="width:${count/26*100}%"></i></span></span></div>
+ <nav class="alphabet" aria-label="Filter concepts by letter"><button class="all-letter ${state.letter==='all'?'active':''}" data-letter="all" aria-pressed="${state.letter==='all'}">All</button>${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>`<button data-letter="${l}" aria-label="Letter ${l}" class="${state.letter===l?'active':''}" aria-pressed="${state.letter===l}">${l}</button>`).join('')}</nav>
+ <div class="collection-meta"><span><b>${state.letter==='all'?'The A–Z collection':'Letter '+state.letter}</b> <span> / ${concepts.length} ${concepts.length===1?'concept':'concepts'}</span></span><button class="text-button" data-action="practice-subject">Practice this subject <span>◇</span></button></div>
+ <div class="entry-grid">${concepts.map(c=>card(c)).join('')}</div></section>
+ <section class="connection-preview" aria-label="Discover connections"><div class="connection-preview-intro"><span class="tag blue">Connect the dots</span><h3>Ideas don’t live in silos.</h3><p>${esc(related.title)}. Discover what changes when you look through another lens.</p><button class="text-button" data-view="connections">Explore connections ↗</button></div><div class="connection-map"><button class="map-node" data-read="${related.a}:${state.level}"><span aria-hidden="true">${icon(sa.id)}</span>${sa.name}</button><span class="map-line" aria-hidden="true">⤳</span><button class="map-node" data-read="${related.b}:${state.level}"><span aria-hidden="true">${icon(sb.id)}</span>${sb.name}</button></div></section>`;
+}
