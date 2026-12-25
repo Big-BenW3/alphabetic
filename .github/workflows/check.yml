@@ -1,0 +1,26 @@
+name: Library checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the library
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check icons.js
+          node --check content.js
+          node --check sw.js
+      - name: Validate every A–Z collection
+        run: node tests/content.cjs
+      - name: Check the optional local server
+        run: python -m py_compile serve.py
