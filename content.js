@@ -356,3 +356,8 @@ Xeriscaping|Xeriscaping designs landscapes to reduce irrigation demand using sit
 Yearly review|A yearly review compares intentions with outcomes and updates future priorities.|Review recurring expenses, completed projects, and neglected commitments using actual records.|Memory favors recent or dramatic events. A review should use evidence across the period and allow goals to change with circumstances.
 Zone planning|Zone planning groups activities or spaces by compatible use and access needs.|A study zone can keep reference materials close while separating distracting activities.|Zones should support movement, accessibility, and shared use. A rigid layout can fail when household needs or physical abilities change.`
 };
+
+const CONCEPTS = SUBJECTS.flatMap(subject => RAW[subject.id].split('\n').map((row,index)=>{
+  const [title,core,example,depth] = row.split('|');
+  return {id:subject.id+'-'+String.fromCharCode(65+index),subject:subject.id,letter:String.fromCharCode(65+index),title,core,example,depth};
+}));
