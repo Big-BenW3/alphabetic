@@ -327,3 +327,31 @@ $('#import-file').addEventListener('change',async event=>{
   $('#confirm-import').addEventListener('click',()=>{data=pendingImport;pendingImport=null;state.quiz=null;applyTheme();persist();render();showInfo();toast('Backup imported.');});
  }catch(error){toast('Import failed: '+(error instanceof SyntaxError?'The file is not valid JSON.':error.message));}
 });
+document.addEventListener('pointerdown',()=>{inputMethod='pointer';},true);
+document.addEventListener('keydown',()=>{inputMethod='keyboard';},true);
+const scrim=document.createElement('div');scrim.className='mobile-scrim';scrim.setAttribute('aria-hidden','true');document.body.append(scrim);
+scrim.addEventListener('click',()=>{setSidebar(false);$('#menu-button').focus({preventScroll:true});});
+let tooltipAnchor=null,tooltipTimer;
+function hideTooltip(){clearTimeout(tooltipTimer);const tip=$('#tooltip');if(tip)tip.hidden=true;tooltipAnchor?.removeAttribute('aria-describedby');tooltipAnchor=null;}
+function showTooltip(control){
+ if(!control.isConnected||control.disabled)return;
+ const tip=$('#tooltip'),text=control.dataset.tooltip||control.getAttribute('aria-label');if(!text)return;
+ tooltipAnchor=control;tip.textContent=text;tip.hidden=false;control.setAttribute('aria-describedby','tooltip');
+ const rect=control.getBoundingClientRect(),box=tip.getBoundingClientRect();
+ tip.style.left=Math.max(10,Math.min(innerWidth-box.width-10,rect.left+rect.width/2-box.width/2))+'px';
+ tip.style.top=(rect.bottom+box.height+12<innerHeight?rect.bottom+9:rect.top-box.height-9)+'px';
+}
+document.addEventListener('pointerover',event=>{if(event.pointerType==='touch')return;const control=event.target.closest('.icon-button,[data-tooltip],.card-tools button');if(!control||control===tooltipAnchor)return;hideTooltip();tooltipTimer=setTimeout(()=>showTooltip(control),400);});
+document.addEventListener('pointerout',event=>{const control=event.target.closest('.icon-button,[data-tooltip],.card-tools button');if(control&&!control.contains(event.relatedTarget))hideTooltip();});
+document.addEventListener('focusin',event=>{const control=event.target.closest('.icon-button,[data-tooltip],.card-tools button');if(control&&inputMethod==='keyboard'){hideTooltip();showTooltip(control);}});
+document.addEventListener('focusout',hideTooltip);
+window.addEventListener('scroll',hideTooltip,{passive:true,capture:true});
+window.addEventListener('resize',()=>{hideTooltip();setSidebar(false);});
+decorateUI();
+const iconObserver=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes){if(node instanceof HTMLElement)decorateUI(node);else if(node.nodeType===Node.TEXT_NODE&&node.parentElement){GLYPH_RE.lastIndex=0;if(GLYPH_RE.test(node.textContent))decorateUI(node.parentElement);}}});
+iconObserver.observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',route);
+setSidebar(false);applyTheme();route();
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const keys=await caches.keys();cacheReady=keys.includes('alphabetic-v3');if($('#cache-status'))$('#cache-status').textContent='The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.';}).catch(()=>{if($('#cache-status'))$('#cache-status').textContent='Offline browser caching is unavailable. Use the downloaded file edition or keep the local preview server available.';});
+}
