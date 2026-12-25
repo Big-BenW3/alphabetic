@@ -255,3 +255,43 @@ function renderSearch(){
  $('#search-results').innerHTML=`<div class="search-count">${matches.length} ${matches.length===1?'concept':'concepts'} found · ${LEVELS[state.level]}${matches.length>60?' · first 60 shown; refine your search':''}</div>${matches.length?matches.slice(0,60).map(c=>`<button class="search-result" data-search-read="${c.id}:${state.level}"><span class="letter-tile">${c.letter}</span><div><strong>${esc(c.title)}</strong><small>${subjectById.get(c.subject).name} / ${c.letter}</small><p class="excerpt">${esc(c.core)}</p></div><span aria-hidden="true">↗</span></button>`).join(''):'<div class="search-hint">No concepts match. Try a shorter phrase, a subject name, or a related idea.</div>'}`;
 }
 function openSearch(){renderSearch();presentDialog($('#search-dialog'));$('#global-search').focus();}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button,a');if(!button)return;
+ const d=button.dataset;
+ if(d.close){dismissDialog($('#'+d.close));return;}
+ if(d.view){go(d.view);return;}
+ if(d.subject){go('library',d.subject,state.level);return;}
+ if(d.collectionLevel!==undefined){go('library',state.subject,Number(d.collectionLevel),state.letter);return;}
+ if(d.letter){go('library',state.subject,state.level,d.letter);return;}
+ if(d.readerLevel!==undefined&&readerKey){const id=readerKey.split(':')[0];openReader(keyOf(id,Number(d.readerLevel)));return;}
+ if(d.read){openReader(d.read);return;}
+ if(d.searchRead){$('#search-dialog').close();openReader(d.searchRead);return;}
+ if(d.save){const added=toggleList('bookmarks',d.save);toast(added?'Reading saved to your library':'Bookmark removed');return;}
+ if(d.learned){const added=toggleList('learned',d.learned);toast(added?'Reading marked as read':'Reading progress removed');return;}
+ if(d.compare){toggleCompare(d.compare);return;}
+ if(d.connection!==undefined){const c=CONNECTIONS[Number(d.connection)];data.compare=[keyOf(c.a,state.level),keyOf(c.b,state.level)];persist();go('compare');return;}
+ if(d.savedTab){state.savedTab=d.savedTab;render();return;}
+ if(d.readerPrev||d.readerNext){const key=d.readerPrev||d.readerNext,[id,l]=key.split(':'),c=byId.get(id),letter=String.fromCharCode(c.letter.charCodeAt(0)+(d.readerPrev?-1:1));openReader(keyOf(c.subject+'-'+letter,Number(l)));$('#reader').scrollTop=0;return;}
+ if(d.answer&&state.quiz){const q=state.quiz.questions[state.quiz.index];if(q.answer===null){q.answer=d.answer;render();$('.quiz-feedback')?.scrollIntoView({block:'nearest',behavior:'instant'});$('[data-action="next-question"]')?.focus({preventScroll:true});}return;}
+ switch(d.action){
+  case 'close-reader':closeReader();break;
+  case 'continue':if(data.last)openReader(data.last);break;
+  case 'surprise':openReader(keyOf(CONCEPTS[Math.floor(Math.random()*CONCEPTS.length)].id,state.level));break;
+  case 'practice-subject':state.quiz=null;go('practice');break;
+  case 'add-comparison':{const value=$('#compare-picker').value;if(!value)toast('Choose a concept first.');else if(data.compare.includes(value))toast('That reading is already in the tray.');else toggleCompare(value);break;}
+  case 'clear-comparison':data.compare=[];persist();render();break;
+  case 'start-quiz':startQuiz($('#quiz-subject').value,Number($('#quiz-level').value));break;
+  case 'quiz-setup':state.quiz=null;render();break;
+  case 'repeat-quiz':startQuiz(state.quiz.subject,state.quiz.level);break;
+  case 'next-question':{
+   const quiz=state.quiz;if(!quiz||quiz.questions[quiz.index].answer===null)break;
+   if(quiz.index<4)quiz.index++;else{quiz.finished=true;if(!quiz.recorded){data.sessions.push({subject:quiz.subject,level:quiz.level,score:quiz.questions.filter(q=>q.answer===q.id).length,total:5,date:new Date().toISOString()});data.sessions=data.sessions.slice(-100);quiz.recorded=true;persist();}}
+   render();move($('.quiz-card')||$('.quiz-wrap'),[{opacity:.3,transform:'translateX(12px)'},{opacity:1,transform:'translateX(0)'}],{duration:210});$('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});break;
+  }
+  case 'export-data':exportData();break;
+  case 'import-data':$('#import-file').click();break;
+  case 'request-reset':$('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Clear your learning data?</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel">×</button></div><p>This removes all bookmarks, reading progress, notes, reflections, and completed practice results from this browser. Export a backup first if you want to keep them.</p><div class="button-row"><button class="button secondary" data-action="export-data">Export first</button><button class="button danger" data-action="confirm-reset">Clear learning data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;break;
+  case 'confirm-reset':{const theme=data.theme;data=emptyData();data.theme=theme;state.quiz=null;persist();render();showInfo();toast('Learning data cleared.');break;}
+  case 'cancel-data':showInfo();break;
+ }
+});
