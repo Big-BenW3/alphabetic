@@ -375,3 +375,8 @@ const CONNECTIONS = [
  {a:'computing-V',b:'humanities-A',title:'Keeping a trace of change',text:'Version control and archives both preserve evidence of how records developed. A commit history can document changes precisely, while archival interpretation also asks about creators, omissions, power, and provenance.',question:'What can a perfectly preserved file history still fail to tell us?'},
  {a:'practical-B',b:'business-C',title:'Timing matters as much as totals',text:'A household budget and a business cash-flow plan both track when resources arrive and commitments fall due. A positive total for a month can conceal a shortage earlier in the same month.',question:'How could a plan be balanced overall but fail on the day a bill is due?'}
 ];
+const REFERENCES = [
+ {name:'MedlinePlus: understanding medical research',url:'https://medlineplus.gov/understandingmedicalresearch.html',note:'Background for evaluating studies, applicability, and uncertainty.'},
+ {name:'Cornell Legal Information Institute: jurisdiction',url:'https://www.law.cornell.edu/wex/jurisdiction',note:'United States background for distinctions in court authority.'},
+ {name:'Cornell Wex: scope and educational purpose',url:'https://www.law.cornell.edu/wex/index',note:'Legal reference material is educational and jurisdiction dependent.'}
+];
