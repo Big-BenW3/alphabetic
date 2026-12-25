@@ -152,3 +152,46 @@ function renderQuiz(){
  const q=qz.questions[qz.index],c=byId.get(q.id),answered=q.answer!==null;
  return `<div class="quiz-wrap"><div class="section-heading"><span class="tag">${subjectById.get(qz.subject).name} · ${LEVELS[qz.level]}</span><button class="text-button" data-action="quiz-setup">End round</button></div><div class="collection-meta"><span>Question ${qz.index+1} of 5</span><span>Take your time.</span></div><div class="quiz-progress"><div style="width:${qz.index/5*100}%"></div></div><article class="quiz-card"><span class="tag blue">${['Which concept is described?','Which concept does this application illustrate?','Which concept does this limitation belong to?'][qz.level]}</span><h2>${esc([c.core,c.example,c.depth][qz.level])}</h2><div class="quiz-answers">${q.choices.map((id,i)=>`<button class="quiz-option ${answered&&id===q.id?'correct':''} ${answered&&q.answer===id&&id!==q.id?'wrong':''}" data-answer="${id}" ${answered?'disabled':''}><span>${String.fromCharCode(65+i)}</span>${esc(byId.get(id).title)}${answered&&id===q.id?' <b style="margin-left:auto">✓</b>':''}</button>`).join('')}</div>${answered?`<div class="quiz-feedback" role="status"><strong>${q.answer===q.id?'That’s right.':'The answer is '+esc(c.title)+'.'}</strong><br>${esc(qz.level===0?c.example:c.core)}<br><button class="text-button" data-read="${q.id}:${qz.level}" style="margin-top:9px">Review the reasoning ↗</button></div><button class="button" data-action="next-question">${qz.index===4?'See your results':'Next question'} ↗</button>`:''}</article></div>`;
 }
+function renderSaved(){
+ const keys=state.savedTab==='bookmarks'?data.bookmarks:state.savedTab==='learned'?data.learned:Object.keys(data.notes).filter(k=>data.notes[k].trim());
+ return `<h1 class="page-title">A library of your own.</h1><p class="page-subtitle">Keep the ideas you want to return to. Bookmarks, notes, and reading progress stay in this browser. Export a backup from Offline & data to move them elsewhere.</p><div class="saved-toolbar"><div class="saved-tabs" role="group" aria-label="Saved content type">${[['bookmarks','Bookmarks',data.bookmarks.length],['notes','Notes',Object.keys(data.notes).filter(k=>data.notes[k].trim()).length],['learned','Read',data.learned.length]].map(([id,label,n])=>`<button data-saved-tab="${id}" class="${state.savedTab===id?'active':''}" aria-pressed="${state.savedTab===id}">${label} <small>${n}</small></button>`).join('')}</div><span class="collection-hint" style="font-size:11px;color:var(--muted)">${keys.length} ${keys.length===1?'reading':'readings'}</span></div>${keys.length?`<div class="entry-grid">${[...keys].reverse().map(key=>{const [id,l]=key.split(':');return card(byId.get(id),Number(l),true);}).join('')}</div>`:`<div class="empty-state"><div class="empty-symbol">${state.savedTab==='notes'?'¶':'♡'}</div><h2>${state.savedTab==='notes'?'Leave a thought for later.':state.savedTab==='learned'?'Every reading is a beginning.':'Keep a little curiosity.'}</h2><p>${state.savedTab==='notes'?'Open a reading and write in its notebook. Your words will appear here.':state.savedTab==='learned'?'Mark a reading as read when you finish it. Reading progress is separate for each level.':'Use the heart on any concept to save a reading at its current level.'}</p><button class="button" data-view="library">Explore the library</button></div>`}`;
+}
+function render(){
+ renderNav();
+ const renderer={library:renderLibrary,connections:renderConnections,compare:renderCompare,practice:renderPractice,saved:renderSaved}[state.view];
+ $('#main').innerHTML=(storageMessage?`<div class="storage-alert">${esc(storageMessage)}</div>`:'')+renderer();
+}
+function route(){
+ hideTooltip();
+ const parts=location.hash.replace(/^#/,'').split('/');
+ if(parts[0]==='read'&&byId.has(parts[1])&&['0','1','2'].includes(parts[2])){
+  if(!$('#main').children.length)render();
+  showReader(parts[1],Number(parts[2]));return;
+ }
+ const closingKey=readerKey,previous={...state},scrollBefore=window.scrollY;
+ const active=document.activeElement,letterFocus=active?.dataset.letter,levelFocus=active?.dataset.collectionLevel;
+ if($('#reader').open){surfaceMotion.get($('#reader'))?.cancel();$('#reader').classList.remove('closing');$('#reader').close();}readerKey=null;
+ const allowed=['library','connections','compare','practice','saved'];
+ state.view=allowed.includes(parts[0])?parts[0]:'library';
+ if(subjectById.has(parts[1]))state.subject=parts[1];
+ if(['0','1','2'].includes(parts[2]))state.level=Number(parts[2]);
+ state.letter=/^[A-Z]$/.test(parts[3])?parts[3]:'all';
+ render();
+ const drawerWasOpen=$('.sidebar').classList.contains('open');setSidebar(false);
+ if(drawerWasOpen)$('#main').focus({preventScroll:true});
+ if(closingKey){($('#main').querySelector(`[data-read="${closingKey}"]`)||$('#main')).focus({preventScroll:true});window.scrollTo({top:returnScroll,behavior:'instant'});return;}
+ const sameCollection=previous.view==='library'&&state.view==='library'&&previous.subject===state.subject;
+ if(sameCollection){
+  window.scrollTo({top:scrollBefore,behavior:'instant'});
+  if(letterFocus)$(`[data-letter="${letterFocus}"]`)?.focus({preventScroll:true});
+  if(levelFocus!==undefined)$(`[data-collection-level="${levelFocus}"]`)?.focus({preventScroll:true});
+  move($('.entry-grid'),[{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:170});
+  animateTabs($('#main'),previous.level,state.level);
+ }else{
+  window.scrollTo({top:0,behavior:'instant'});
+  move($('#main'),[{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:220});
+  if(previous.view==='library'&&state.view==='library')$('#collection-title')?.closest('section').scrollIntoView({block:'start',behavior:canMove()?'smooth':'instant'});
+ }
+}
+function openReader(key){if(!validKey(key))return;if(!$('#reader').open){returnRoute=baseRoute();returnScroll=window.scrollY;}const [id,level]=key.split(':');location.hash=`read/${id}/${level}`;}
+function closeReader(){dismissDialog($('#reader'),()=>{location.hash=returnRoute||baseRoute();});}
