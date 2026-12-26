@@ -1,6 +1,6 @@
 # English pathway and learning-platform research
 
-Consulted on 25 December 2026. This is a factual/conceptual research log, not a claim of endorsement or independent expert review. Explanations, messages, assessment scenarios, and diagrams are original. No reference-page passages, user comments, proprietary question banks, or images are bundled.
+Consulted on 26 December 2026. This is a factual/conceptual research log, not a claim of endorsement or independent expert review. Explanations, messages, assessment scenarios, and diagrams are original. No reference-page passages, user comments, proprietary question banks, or images are bundled.
 
 ## English reference checks
 
@@ -28,3 +28,5 @@ These references do not establish CEFR alignment, oral fluency, or accredited as
 - License and notices are stored in vendor/ECHARTS-LICENSE.txt and vendor/ECHARTS-NOTICE.txt. No chart library request is made at runtime.
 
 Chart data must be labeled as illustrative when it is a teaching model. Empirical data require an identified source. Qualitative subjects use informative tables and diagrams rather than invented quantitative scores.
+
+- W3C WAI Understanding Use of Color and Understanding Keyboard were consulted on 26 December 2026 for the Advanced English accessibility lesson: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html and https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html. These informative explanations support concrete accessibility decisions; their presence does not establish WCAG conformance.
