@@ -1,5 +1,5 @@
-const CACHE='alphabetic-v3';
-const FILES=['./','./index.html','./styles.css?v=3','./content.js','./app.js?v=3','./icons.js?v=3','./polish.css?v=3','./fonts/Nunito-Variable.ttf','./icon.svg','./manifest.webmanifest'];
+const CACHE='alphabetic-v4';
+const FILES=['./','./index.html','./styles.css?v=4','./content.js','./app.js?v=4','./icons.js?v=4','./polish.css?v=4','./fonts/Nunito-Variable.ttf','./learning.js?v=4','./learning.css?v=4','./vendor/echarts.min.js','./courses/physical.js','./courses/life-computing.js','./courses/human-context.js','./courses/english.js','./icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('alphabetic-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

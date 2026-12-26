@@ -65,30 +65,33 @@ function validateData(input){
  });
  out.theme=input.theme==='dark'?'dark':'light';
  out.last=validKey(input.last)?input.last:null;
+ if(input.courseProgress!==undefined)out.courseProgress=validateLearningData(input.courseProgress);
  return out;
 }
 let data=emptyData();
 let storageMessage='';
-try{const raw=localStorage.getItem('alphabetic.v1');if(raw)data=validateData(JSON.parse(raw));localStorage.setItem('alphabetic.probe','1');localStorage.removeItem('alphabetic.probe');}
+try{if(!temporaryLearning){const raw=localStorage.getItem('alphabetic.v1');if(raw)data=validateData(JSON.parse(raw));localStorage.setItem('alphabetic.probe','1');localStorage.removeItem('alphabetic.probe');}}
 catch(error){storageAvailable=false;storageMessage='Browser storage is unavailable or the saved data could not be read. Changes will last for this session; export a backup to keep them.';}
 const state={view:'library',subject:'math',level:0,letter:'all',savedTab:'bookmarks',quiz:null};
 function persist(){
+ if(temporaryLearning){updateCounts();return;}
  try{localStorage.setItem('alphabetic.v1',JSON.stringify(data));storageAvailable=true;}
  catch(error){storageAvailable=false;toast('Storage is full or blocked. Export a backup to keep this session.');}
  updateCounts();
 }
 function toast(message){const el=$('#toast');el.innerHTML=icon(message.startsWith('Import failed')?'info':'check')+'<span>'+esc(message)+'</span>';el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3200);}
-function applyTheme(){document.body.dataset.themeSwitching='';document.body.classList.toggle('dark',data.theme==='dark');$('#theme-button').innerHTML=icon(data.theme==='dark'?'sun':'moon');$('#theme-button').setAttribute('aria-label',data.theme==='dark'?'Switch to light mode':'Switch to dark mode');$('meta[name="theme-color"]').content=data.theme==='dark'?'#131e31':'#365bea';requestAnimationFrame(()=>requestAnimationFrame(()=>delete document.body.dataset.themeSwitching));}
+function applyTheme(){document.body.dataset.themeSwitching='';document.body.classList.toggle('dark',data.theme==='dark');$('#theme-button').innerHTML=icon(data.theme==='dark'?'sun':'moon');$('#theme-button').setAttribute('aria-label',data.theme==='dark'?'Switch to light mode':'Switch to dark mode');$('meta[name="theme-color"]').content=data.theme==='dark'?'#131e31':'#365bea';document.dispatchEvent(new CustomEvent('alphabetic-theme'));requestAnimationFrame(()=>requestAnimationFrame(()=>delete document.body.dataset.themeSwitching));}
 function updateCounts(){
- $('#saved-count').textContent=data.bookmarks.length;
- $('#compare-count').textContent=data.compare.length;
+ if($('#saved-count'))$('#saved-count').textContent=data.bookmarks.length;
+ if($('#compare-count'))$('#compare-count').textContent=data.compare.length;
+ if($('#review-count'))$('#review-count').textContent=reviewDue().length;
  const dock=$('#comparison-dock');if(dock){
   dock.hidden=!data.compare.length||state.view==='compare';
   const signature=data.compare.join('|')+state.view;
   if(!dock.hidden&&dock.dataset.signature!==signature){dock.dataset.signature=signature;dock.innerHTML=`<span class="dock-symbol">${icon('compare')}</span><span class="dock-copy"><strong>${data.compare.length===2?'Two ideas. A new perspective.':'One idea in your comparison tray.'}</strong><small>${data.compare.map(k=>esc(byId.get(k.split(':')[0]).title)).join(' + ')}</small></span><button class="button" data-view="compare">Compare ${icon('arrow-right')}</button>`;}
  }
 }
-function baseRoute(){return `${state.view}/${state.subject}/${state.level}/${state.letter}`;}
+function baseRoute(){return learningViews.has(state.view)?state.learningRoute||'home':`${state.view}/${state.subject}/${state.level}/${state.letter}`;}
 function go(view,subject=state.subject,level=state.level,letter='all'){
  const hash=`#${view}/${subject}/${level}/${letter}`;
  if(location.hash===hash)route();else location.hash=hash;
@@ -98,7 +101,8 @@ function levelTabs(level,kind='collection'){
 }
 function renderNav(){
  $('#subjects').innerHTML=SUBJECTS.map(s=>`<button data-subject="${s.id}" class="${s.id===state.subject&&state.view==='library'?'active':''}" ${s.id===state.subject&&state.view==='library'?'aria-current="page"':''}><span class="subject-symbol" aria-hidden="true">${icon(s.id)}</span>${s.name}</button>`).join('');
- $$('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===state.view);if(button.dataset.view===state.view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+ const navView=({course:'courses',lesson:'courses',checkpoint:'courses',project:'courses',saved:'notebook',compare:'knowledge-map',connections:'knowledge-map',practice:'review'})[state.view]||state.view;
+ $$('[data-view]').forEach(button=>{button.classList.toggle('active',button.dataset.view===navView);if(button.dataset.view===navView)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
  $('#breadcrumb-current').textContent=state.view==='library'?subjectById.get(state.subject).name:({connections:'Connections',compare:'Compare',practice:'Practice',saved:'Saved'})[state.view];
  updateCounts();
 }
@@ -157,13 +161,17 @@ function renderSaved(){
  return `<h1 class="page-title">A library of your own.</h1><p class="page-subtitle">Keep the ideas you want to return to. Bookmarks, notes, and reading progress stay in this browser. Export a backup from Offline & data to move them elsewhere.</p><div class="saved-toolbar"><div class="saved-tabs" role="group" aria-label="Saved content type">${[['bookmarks','Bookmarks',data.bookmarks.length],['notes','Notes',Object.keys(data.notes).filter(k=>data.notes[k].trim()).length],['learned','Read',data.learned.length]].map(([id,label,n])=>`<button data-saved-tab="${id}" class="${state.savedTab===id?'active':''}" aria-pressed="${state.savedTab===id}">${label} <small>${n}</small></button>`).join('')}</div><span class="collection-hint" style="font-size:11px;color:var(--muted)">${keys.length} ${keys.length===1?'reading':'readings'}</span></div>${keys.length?`<div class="entry-grid">${[...keys].reverse().map(key=>{const [id,l]=key.split(':');return card(byId.get(id),Number(l),true);}).join('')}</div>`:`<div class="empty-state"><div class="empty-symbol">${state.savedTab==='notes'?'¶':'♡'}</div><h2>${state.savedTab==='notes'?'Leave a thought for later.':state.savedTab==='learned'?'Every reading is a beginning.':'Keep a little curiosity.'}</h2><p>${state.savedTab==='notes'?'Open a reading and write in its notebook. Your words will appear here.':state.savedTab==='learned'?'Mark a reading as read when you finish it. Reading progress is separate for each level.':'Use the heart on any concept to save a reading at its current level.'}</p><button class="button" data-view="library">Explore the library</button></div>`}`;
 }
 function render(){
+ disposeLearningCharts();
  renderNav();
+ if(learningViews.has(state.view)){renderLearningBackground();return;}
  const renderer={library:renderLibrary,connections:renderConnections,compare:renderCompare,practice:renderPractice,saved:renderSaved}[state.view];
  $('#main').innerHTML=(storageMessage?`<div class="storage-alert">${esc(storageMessage)}</div>`:'')+renderer();
 }
 function route(){
  hideTooltip();
  const parts=location.hash.replace(/^#/,'').split('/');
+ if(!parts[0]){parts[0]='home';}
+ if(handleLearningRoute(parts))return;
  if(parts[0]==='read'&&byId.has(parts[1])&&['0','1','2'].includes(parts[2])){
   if(!$('#main').children.length)render();
   showReader(parts[1],Number(parts[2]));return;
@@ -218,6 +226,7 @@ function showReader(id,level){
  const sections=level===0?[["The idea",c.core],["See it in action",c.example]]:level===1?[["A working example",c.example],["Why it works",c.core],["Before you generalize",c.depth]]:[["The deeper question",c.depth],["Ground the discussion",c.core],["Test it against an example",c.example]];
  const dialog=$('#reader');const focusId=dialog.contains(document.activeElement)?document.activeElement.id:null;
  dialog.innerHTML=`<div class="reader-toolbar"><div class="reader-place"><span>${subject.name}</span><span>/</span><span>${c.letter}</span><span class="tag">${LEVELS[level]}</span></div><div class="reader-actions"><button id="reader-compare" class="button ${compared?'soft':'secondary'}" data-compare="${key}" aria-pressed="${compared}">◫ ${compared?'In tray':'Compare'}</button><button id="reader-save" class="button ${saved?'soft':'secondary'}" data-save="${key}" aria-pressed="${saved}">${saved?'♥ Saved':'♡ Save'}</button><button class="icon-button" data-action="close-reader" aria-label="Close reading">×</button></div></div><div class="reader-content"><div class="reader-kicker"><span class="reader-letter" aria-hidden="true">${c.letter}</span><span class="tag blue">${LEVELS[level]} reading</span></div><h1 id="reader-title">${esc(c.title)}</h1>${levelTabs(level,'reader')}${c.subject==='medicine'?'<aside class="notice">For learning, not diagnosis or treatment. Clinical choices require qualified care and current evidence. Examples with numbers are hypothetical unless stated otherwise.</aside>':''}${c.subject==='law'?'<aside class="notice">Comparative legal education with common-law examples. Rules depend on jurisdiction, facts, and date. This is not legal advice; check applicable current primary authority.</aside>':''}${sections.map(([title,text])=>`<section class="lesson-section"><h2>${title}</h2><p>${esc(text)}</p></section>`).join('')}<div class="lesson-callout"><strong>Your turn · ${['Explain','Apply','Evaluate'][level]}</strong><p>${esc(prompts[c.subject][level])}</p></div><label class="note-label" for="reading-note">Your notebook <span id="note-status">${data.notes[key]?'Saved locally':'Private to this browser'}</span></label><textarea id="reading-note" maxlength="10000" placeholder="Explain it in your words. Capture an example. Leave yourself a question…">${esc(data.notes[key]||'')}</textarea><div class="reader-related"><h3>${related.length?'Follow the connection':'Keep exploring'}</h3>${related.length?related.map(link=>{const other=byId.get(link.a===id?link.b:link.a);return `<button data-read="${other.id}:${level}">${subjectById.get(other.subject).name} / ${esc(other.title)} <span style="float:right">↗</span><small style="display:block;color:var(--muted);margin-top:4px">${esc(link.title)}</small></button>`;}).join(''):`<button data-read="${c.subject}-${String.fromCharCode(c.letter.charCodeAt(0)===90?65:c.letter.charCodeAt(0)+1)}:${level}">Next in ${subject.name} ↗</button>`}</div></div><div class="reader-footer"><button id="reader-learned" class="button ${learned?'soft':''}" data-learned="${key}" aria-pressed="${learned}">${learned?'✓ Marked as read':'Mark as read'}</button><div class="button-row"><button class="button secondary" data-reader-prev="${key}" ${c.letter==='A'?'disabled':''}>← Previous</button><button class="button secondary" data-reader-next="${key}" ${c.letter==='Z'?'disabled':''}>Next letter →</button></div></div>`;
+ addCourseBacklinks(id,dialog);
  if(!dialog.open)presentDialog(dialog);
  else if(previousKey&&previousKey!==key){
   const oldLevel=Number(previousKey.split(':')[1]),sameConcept=previousKey.split(':')[0]===id;
@@ -243,16 +252,18 @@ function showInfo(mode='data'){
  const content=mode==='about'?`<p>Alphabetic is an independent, offline-first study companion. It contains <strong>338 original concise concept notes</strong> across 13 subjects, each with Foundations, Intermediate, and Advanced readings. That makes 1,014 level-specific readings, not 1,014 different topics.</p><p>Foundations establishes a model. Intermediate applies it. Advanced examines its assumptions and limits. The collections are introductions and prompts for further study, not complete textbooks, accredited courses, or professional training.</p><h3>Editorial scope</h3><p>Medical material explains evidence and clinical concepts without diagnosing or prescribing. Legal content is comparative and often uses common-law examples; rules vary by jurisdiction and date. Practical lessons identify where local guidance or qualified help is necessary.</p><p>Lessons were written for this app with AI assistance and have not undergone external expert review. No external sources, models, accounts, paid APIs, fonts, or analytics are needed to use the library.</p><h3>Reference checks</h3><p>These background references were consulted for medical evidence framing and legal jurisdiction. They are optional online resources, not bundled books or a claim of source-by-source verification of every lesson.</p><ul>${REFERENCES.map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name}</a><br><small>${r.note}</small></li>`).join('')}</ul><h3>How to study</h3><p>Browse a subject and level, choose any letter, then explain the idea in your notebook. Mark a reading as read, compare it with another field, and return for a short recognition quiz.</p>`:
  `<p>Your learning data stays in this browser. There is no account or cloud sync. Browser cleanup, private browsing, a different browser, or a different local address can make saved data unavailable.</p><div class="data-stat"><div><b>${data.bookmarks.length}</b>bookmarks</div><div><b>${data.learned.length}</b>readings marked read</div><div><b>${Object.values(data.notes).filter(n=>n.trim()).length}</b>notebook entries</div></div><h3>Offline status</h3><p id="cache-status">${location.protocol==='file:'?'You opened the fully bundled file edition. All learning features work without a server or internet. Browser file-storage behavior varies, so export backups regularly.':cacheReady?'The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.':'All content is bundled locally. Offline caching is being checked; keep the local preview running until it is ready.'}</p><p>Storage: <strong>${storageAvailable?'available in this browser':'unavailable or full — export before closing'}</strong>. Notes save as you type. Quiz history stores the most recent 100 completed rounds.</p><h3>Keep a portable backup</h3><p>Export includes bookmarks, progress, notes, comparison reflections, and completed practice scores. Import validates the file and shows its contents before you choose to replace current data.</p><div class="button-row"><button class="button" data-action="export-data">Export backup</button><button class="button secondary" data-action="import-data">Import backup</button></div><h3>Start fresh</h3><p>Clearing progress removes your local bookmarks, notes, reflections, and practice history. The library itself stays available.</p><button class="button danger" data-action="request-reset">Clear learning data…</button>`;
  dialog.innerHTML=`<div class="dialog-heading"><h2 id="info-title">${mode==='about'?'A note about this library.':'Offline & your data.'}</h2><button class="icon-button" data-close="info-dialog" aria-label="Close information">×</button></div>${content}`;
+ extendLearningInfo(dialog,mode);
  if(!dialog.open)presentDialog(dialog);
 }
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='alphabetic-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup exported. Keep the file somewhere safe.');
+ if(!learningReady){toast('Course progress is still restoring. Please try again in a moment.');return;}
+ const blob=new Blob([JSON.stringify({...data,courseProgress:learningData},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='alphabetic-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup exported. Keep the file somewhere safe.');
 }
 function renderSearch(){
- const query=$('#global-search').value.trim().toLocaleLowerCase();
- if(!query){$('#search-results').innerHTML='<div class="search-hint">Search all 338 concepts by title, subject, or lesson text.<br><br>Try “feedback”, “risk”, “color”, or “equilibrium”. Every result opens at your current learning level.</div>';return;}
- const words=query.split(/\s+/),matches=CONCEPTS.filter(c=>{const hay=[c.title,c.core,c.example,c.depth,subjectById.get(c.subject).name].join(' ').toLocaleLowerCase();return words.every(w=>hay.includes(w));}).sort((a,b)=>Number(b.title.toLocaleLowerCase().includes(query))-Number(a.title.toLocaleLowerCase().includes(query)));
- $('#search-results').innerHTML=`<div class="search-count">${matches.length} ${matches.length===1?'concept':'concepts'} found · ${LEVELS[state.level]}${matches.length>60?' · first 60 shown; refine your search':''}</div>${matches.length?matches.slice(0,60).map(c=>`<button class="search-result" data-search-read="${c.id}:${state.level}"><span class="letter-tile">${c.letter}</span><div><strong>${esc(c.title)}</strong><small>${subjectById.get(c.subject).name} / ${c.letter}</small><p class="excerpt">${esc(c.core)}</p></div><span aria-hidden="true">↗</span></button>`).join(''):'<div class="search-hint">No concepts match. Try a shorter phrase, a subject name, or a related idea.</div>'}`;
+ const query=$('#global-search').value.trim().toLowerCase();
+ if(!query){$('#search-results').innerHTML='<div class="search-hint">Search course lessons and all 338 A–Z concepts. Try “feedback”, “risk”, “color”, or “equilibrium”. All search happens on this device.</div>';return;}
+ const words=query.split(/\s+/),concepts=CONCEPTS.filter(c=>words.every(w=>[c.title,c.core,c.example,c.depth,subjectById.get(c.subject).name].join(' ').toLowerCase().includes(w))).sort((a,b)=>Number(b.title.toLowerCase().includes(query))-Number(a.title.toLowerCase().includes(query))),lessons=courseSearchResults(query);
+ $('#search-results').innerHTML=`<div class="search-count">${lessons.length} course lessons · ${concepts.length} reference concepts${lessons.length>15||concepts.length>20?' · refine your search for more specific results':''}</div>${lessons.length?'<div class="search-group-label">Course lessons</div>':''}${lessons.slice(0,15).map(({course,lesson})=>`<a class="search-result" data-search-lesson="${lesson.id}" href="#lesson/${lesson.id}"><span class="letter-tile">${icon(course.subject)}</span><div><strong>${esc(lesson.title)}</strong><small>${esc(course.title)} / ${LEVELS[course.level]}</small><p class="excerpt">${esc(lesson.objective)}</p></div><span>${icon('arrow-up-right')}</span></a>`).join('')}${concepts.length?'<div class="search-group-label">Explore A–Z</div>':''}${concepts.slice(0,20).map(c=>`<button class="search-result" data-search-read="${c.id}:${state.level}"><span class="letter-tile">${c.letter}</span><div><strong>${esc(c.title)}</strong><small>${subjectById.get(c.subject).name} / ${c.letter}</small><p class="excerpt">${esc(c.core)}</p></div><span>${icon('arrow-up-right')}</span></button>`).join('')}${!lessons.length&&!concepts.length?'<div class="search-hint">No lessons or concepts match. Try a shorter phrase or a related idea.</div>':''}`;
 }
 function openSearch(){renderSearch();presentDialog($('#search-dialog'));$('#global-search').focus();}
 document.addEventListener('click',event=>{
@@ -260,7 +271,7 @@ document.addEventListener('click',event=>{
  const d=button.dataset;
  if(d.close){dismissDialog($('#'+d.close));return;}
  if(d.view){go(d.view);return;}
- if(d.subject){go('library',d.subject,state.level);return;}
+ if(d.subject){if(learningViews.has(state.view)){catalogFilter.subject=d.subject;catalogFilter.level='all';catalogFilter.query='';catalogFilter.concept=null;go('courses');}else go('library',d.subject,state.level);return;}
  if(d.collectionLevel!==undefined){go('library',state.subject,Number(d.collectionLevel),state.letter);return;}
  if(d.letter){go('library',state.subject,state.level,d.letter);return;}
  if(d.readerLevel!==undefined&&readerKey){const id=readerKey.split(':')[0];openReader(keyOf(id,Number(d.readerLevel)));return;}
@@ -291,7 +302,7 @@ document.addEventListener('click',event=>{
   case 'export-data':exportData();break;
   case 'import-data':$('#import-file').click();break;
   case 'request-reset':$('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Clear your learning data?</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel">×</button></div><p>This removes all bookmarks, reading progress, notes, reflections, and completed practice results from this browser. Export a backup first if you want to keep them.</p><div class="button-row"><button class="button secondary" data-action="export-data">Export first</button><button class="button danger" data-action="confirm-reset">Clear learning data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;break;
-  case 'confirm-reset':{const theme=data.theme;data=emptyData();data.theme=theme;state.quiz=null;persist();render();showInfo();toast('Learning data cleared.');break;}
+  case 'confirm-reset':{const theme=data.theme;data=emptyData();data.theme=theme;learningData=emptyLearningData();saveLearningNow();if(!temporaryLearning){try{localStorage.removeItem('alphabetic.learning.draft');}catch{}}state.quiz=null;persist();render();showInfo();toast('Learning data cleared.');break;}
   case 'cancel-data':showInfo();break;
  }
 });
@@ -299,7 +310,7 @@ document.addEventListener('input',event=>{
  if(event.target.id==='reading-note'&&readerKey){if(event.target.value)data.notes[readerKey]=event.target.value;else delete data.notes[readerKey];persist();$('#note-status').textContent=storageAvailable?'Saved locally':'Session only — export to keep';}
  if(event.target.id==='reflection'){const key=data.compare.join('|');if(event.target.value)data.reflections[key]=event.target.value;else delete data.reflections[key];persist();$('#reflection-status').textContent=storageAvailable?'Saved locally.':'Session only — export to keep.';}
 });
-$('#global-search').addEventListener('input',renderSearch);
+let searchTimer;$('#global-search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderSearch,100);});
 $('#global-search').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();$('#search-dialog').close();}});
 $('#search-button').addEventListener('click',openSearch);
 $('#theme-button').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';applyTheme();persist();});
@@ -320,11 +331,11 @@ let pendingImport=null;
 $('#import-file').addEventListener('change',async event=>{
  const file=event.target.files[0];event.target.value='';if(!file)return;
  try{
-  if(file.size>3*1024*1024)throw Error('This file is too large. Choose an Alphabetic JSON backup under 3 MB.');
+  if(file.size>20*1024*1024)throw Error('This file is too large. Choose an Alphabetic JSON backup under 20 MB.');
   pendingImport=validateData(JSON.parse(await file.text()));
   $('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Review your backup.</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel import">×</button></div><p><strong>${esc(file.name)}</strong> contains ${pendingImport.bookmarks.length} bookmarks, ${pendingImport.learned.length} readings marked read, ${Object.keys(pendingImport.notes).length} notes, and ${pendingImport.sessions.length} practice results.</p><p>Importing replaces the current browser’s learning data. Export the current data first if you need both copies.</p><div class="button-row"><button class="button" id="confirm-import">Replace with this backup</button><button class="button secondary" data-action="export-data">Export current data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;
   if(!$('#info-dialog').open)presentDialog($('#info-dialog'));
-  $('#confirm-import').addEventListener('click',()=>{data=pendingImport;pendingImport=null;state.quiz=null;applyTheme();persist();render();showInfo();toast('Backup imported.');});
+  $('#confirm-import').addEventListener('click',()=>{data=pendingImport;if(data.courseProgress){learningData=data.courseProgress;delete data.courseProgress;saveLearningNow();}pendingImport=null;state.quiz=null;applyTheme();persist();render();showInfo();toast('Backup imported.');});
  }catch(error){toast('Import failed: '+(error instanceof SyntaxError?'The file is not valid JSON.':error.message));}
 });
 document.addEventListener('pointerdown',()=>{inputMethod='pointer';},true);
@@ -353,5 +364,5 @@ iconObserver.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('hashchange',route);
 setSidebar(false);applyTheme();route();
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const keys=await caches.keys();cacheReady=keys.includes('alphabetic-v3');if($('#cache-status'))$('#cache-status').textContent='The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.';}).catch(()=>{if($('#cache-status'))$('#cache-status').textContent='Offline browser caching is unavailable. Use the downloaded file edition or keep the local preview server available.';});
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const keys=await caches.keys();cacheReady=keys.includes('alphabetic-v4');if($('#cache-status'))$('#cache-status').textContent='The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.';}).catch(()=>{if($('#cache-status'))$('#cache-status').textContent='Offline browser caching is unavailable. Use the downloaded file edition or keep the local preview server available.';});
 }

@@ -4,8 +4,10 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#234bec"><meta name="description" content="An offline A–Z learning library across 13 fields. Explore, connect, compare, and remember.">
  <title>Alphabetic — A little further, every day.</title>
- <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="styles.css?v=3"><link rel="stylesheet" href="polish.css?v=3">
- <script src="icons.js?v=3" defer></script><script src="content.js" defer></script><script src="app.js?v=3" defer></script>
+ <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="styles.css?v=4"><link rel="stylesheet" href="polish.css?v=4"><link rel="stylesheet" href="learning.css?v=4">
+ <script src="icons.js?v=4" defer></script><script src="content.js" defer></script><script src="vendor/echarts.min.js" defer></script>
+ <script src="courses/physical.js" defer></script><script src="courses/life-computing.js" defer></script><script src="courses/human-context.js" defer></script><script src="courses/english.js" defer></script>
+ <script src="learning.js?v=4" defer></script><script src="app.js?v=4" defer></script>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
@@ -13,11 +15,12 @@
   <a class="brand" href="#library"><span class="brand-icon">a<span>↗</span></span>alphabetic<span class="brand-dot">.</span></a>
   <p class="brand-caption">For the endlessly curious.</p>
   <nav class="primary-nav" aria-label="Workspace">
-   <button data-view="library" class="active"><span>▦</span> Library</button>
-   <button data-view="connections"><span>⌘</span> Connections <small>12</small></button>
-   <button data-view="compare"><span>◫</span> Compare <small id="compare-count">0</small></button>
-   <button data-view="practice"><span>◇</span> Practice</button>
-   <button data-view="saved"><span>♧</span> Saved <small id="saved-count">0</small></button>
+   <button data-view="home"><span data-icon="practical"></span> Learning desk</button>
+   <button data-view="courses"><span data-icon="library"></span> Courses</button>
+   <button data-view="library"><span data-icon="search"></span> Explore A–Z</button>
+   <button data-view="review"><span data-icon="refresh"></span> Practice & review <small id="review-count">0</small></button>
+   <button data-view="knowledge-map"><span data-icon="connections"></span> Connections</button>
+   <button data-view="notebook"><span data-icon="notebook"></span> My notebook</button>
   </nav>
   <div class="shelf-label">Your subjects <span>13</span></div>
   <nav id="subjects" class="subject-nav" aria-label="Subjects"></nav>
@@ -27,7 +30,7 @@
   <header class="topbar">
    <button id="menu-button" class="icon-button mobile-only" aria-label="Open navigation" aria-expanded="false">☰</button>
    <div class="breadcrumb">Your library <span>/</span> <b id="breadcrumb-current">Mathematics</b></div>
-   <div class="top-actions"><button id="search-button" class="search-button"><span>⌕</span> Search everything <kbd>/</kbd></button><button id="theme-button" class="icon-button" aria-label="Switch to dark mode">☾</button><button id="settings-button" class="avatar" aria-label="Your progress and data">You</button></div>
+   <div class="top-actions"><button id="search-button" class="search-button"><span>⌕</span> Search everything <kbd>/</kbd></button><button id="theme-button" class="icon-button" aria-label="Switch to dark mode">☾</button><button id="settings-button" class="avatar" aria-label="Offline data and privacy"><span data-icon="cloud"></span></button></div>
   </header>
   <main id="main" tabindex="-1"></main>
   <footer><span>Made for wandering minds.</span><span>13 subjects <i>·</i> 338 concepts <i>·</i> 3 levels</span><button id="offline-button">Offline & data</button></footer>
