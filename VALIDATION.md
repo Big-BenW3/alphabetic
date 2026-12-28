@@ -1,77 +1,75 @@
-# Validation record
+# Validation record — guided-learning edition
 
-Validated on 25 December 2026 in Microsoft Edge using browser automation, Node.js, and Python. This report describes this local edition; it is not an external content or accessibility certification.
+Local validation finalized on 28 December 2026 UTC with Node.js 24, Python 3.15, and Microsoft Edge using development-only Playwright. This describes internal checks, not independent subject accreditation, clinical validation, or accessibility certification. No remote CI result is claimed for this unpushed edition.
 
-## Content integrity — passed
+## Verified inventory
 
-- Exactly 13 subjects and 26 A–Z concepts in each subject.
-- 338 unique concept identifiers; no missing letters or title/letter mismatches.
-- Core explanation, application, and deeper analysis populated for every concept.
-- 1,014 subject/letter/level reading variants rendered successfully, without missing sections or undefined content.
-- 12 connection pairs point to existing concepts.
-- Approximately 15,552 words in the three authored teaching fields, excluding navigation, prompts, and connection essays.
-
-## Browser workflows — passed
-
-| Area | Evidence checked |
+| Item | Result |
 | --- | --- |
-| Collections | All 39 subject/level collections render 26 concepts; letter filtering and reset work. |
-| Reader | Opens correct content; levels change emphasis; previous/next and deep links work. |
-| Bookmarks and progress | Per-level state survives reload; saved views show expected readings. |
-| Notebooks | Edits survive reload and level switching; text resembling HTML is displayed literally. |
-| Search | Cross-subject full-text results, no-results state, slash shortcut, opening results, and Escape dismissal. |
-| Connections | All 12 bridges render; selecting a bridge populates the comparison workspace. |
-| Comparison | Two-item maximum, removal, manual addition, and reflection persistence. |
-| Practice | Full five-question advanced round, correct and incorrect feedback, review links, score and completed history. |
-| Backups | Actual JSON download, rejection of malformed/schema-invalid data, review and confirmed reimport. |
-| Data clearing | Separate confirmation and working cancel path. |
-| Theme | Dark mode switches and survives reload. |
-| Offline app mode | Service worker becomes ready; browser network disabled; reload and navigation to another subject still work. |
-| Offline file edition | File opened with browser network disabled; reading and notes work; notes survive reload. |
-| Responsive layout | Library, Connections, Compare, Practice, and Saved checked for document overflow at 320, 390, 768, 1024, and 1440 pixels. |
-| Mobile | Navigation drawer, subject selection, reader width, and screenshots reviewed. |
-| Keyboard | Reader restores focus and scroll position; native dialogs contain focus; visible focus styles and reduced-motion rules included. |
-| Runtime | No page-level JavaScript errors observed in the completed browser suites. |
+| Subjects / courses / lessons | 13 subjects, three levels each, 39 courses, 234 modules, 936 lessons. English is the single language pathway. |
+| Application projects | 39, with model approaches and self-assessment rubrics. |
+| Activities | 1,872 lesson activities plus 936 integrated checkpoint responses: 2,808 total. |
+| Scored questions | 709 choice and 227 numerical questions. Open responses remain self-assessed. |
+| Visuals | 436 conceptual diagrams, 424 tables, 43 line charts, 33 bar charts. |
+| Teaching words | 197,916 whitespace-counted explanation/worked-reasoning words; minimum 180 per lesson. Leads, activities, visual labels, and A–Z notes excluded. This floor is not an editorial quality score. |
+| Connections | 1,761 lesson/reference links; target IDs exist and reasons are populated. Recommended prerequisites are acyclic. |
+| Sources | 97 distinct bibliographic URLs, with consultation scope and rights notes. Source count does not imply independent expert review. |
+| Original reference library | 338 concepts, every A–Z letter per subject, 1,014 short level-specific readings, 12 introductory bridges. |
+| Offline release | alphabetic-v7: 18 local cache entries; every linked runtime asset is bundled and listed. |
 
-JavaScript syntax checks passed. The Python launcher compiled successfully. Desktop, dark-mode, mobile, and reader screenshots were visually reviewed; final light-mode screenshots are included as `preview-desktop.png` and `preview-mobile.png`.
+The strict course validator reports **zero issues and zero warnings**. It checks coverage, IDs, source mappings, depth fields, duplicate explanation paragraphs, question schemas, distinct options, finite numbers/tolerances, diagram endpoints, chart dimensions/values, capstones, review labels, concept links, and prerequisite cycles. Structural checks do not prove the factual correctness or instructional effectiveness of prose.
 
-## Fixes made during validation
+## Software evidence
 
-- Escape now closes search even when the focused search input contains text.
-- Mobile header no longer overflows at 320 pixels.
-- Reader closure restores the underlying reading's keyboard focus and scroll position.
-- Small text and muted/icon contrast were improved after visual review.
-- A diffraction note now specifies nonzero integer indices for minima.
+| Suite | Coverage |
+| --- | --- |
+| `tests/syntax.cjs` | All 19 application, curriculum, and test scripts parse. |
+| `tests/content.cjs` | Complete original A–Z collections, reading fields, stable IDs and introductory bridges. |
+| `tests/courses.cjs` | All 39 courses and 936 lessons satisfy the strict data contract. |
+| `tests/reference-core.cjs` | Reference reset/import epoch markers, stale-tab rejection, late-snapshot read protection and temporary boundaries. |
+| `tests/learning-core.cjs` | Decimal/scientific parsing, invalid numbers, tolerance grading, reflection separation, backup ownership/grade validation, timestamp merges, deletion, distinct-tab records, stale epochs, reset acknowledgment race, queued-save temporary-transition race, temporary reset/import, observable persistence failure. |
+| `tests/learning.cjs` | Every course overview and every lesson render; catalog/search; wrong/right feedback; changed-reflection review state; immediate reload; fresh delayed review; reference backlinks/modal saves; visuals and alternatives; checkpoints/projects; changed-state backup replacement; temporary reload/restore; two-tab notes; responsive routes; offline charts; confirmed reset; direct-file offline notes/charts; runtime/network checks. |
+| `tests/browser.cjs` | Reference reader/levels/deep links, filters, notes/bookmarks/read state, search/empty state, comparison/reflections, recognition quizzes, backup validation/import, saved views, dark mode, offline and mobile navigation. |
+| `tests/polish.cjs` | Bundled font loading, bold headings, custom SVGs/tooltips, preserved collection scroll, comparison tray, reduced motion, mobile focus containment/Escape, data dialog fit, offline assets, direct-file typography. |
 
-## Reproduce checks
+Responsive checks cover widths 320, 390, 768, 1024 and 1440 pixels across seven principal learning screens and five retained reference screens. Tested documents have no horizontal overflow; tables can use contained scrolling. Diagrams reflow at column breakpoints. Desktop/mobile/lesson-chart previews were inspected visually. Python launcher compilation passes. The updated GitHub workflow runs dependency-free checks when a future push occurs.
 
-Run `node tests/content.cjs` from any working directory for dependency-free content integrity checks.
+## Review findings corrected
 
-The included browser suite requires optional Playwright test tooling and an installed Edge browser, neither of which is an app dependency. Start the app on port 4173, make Playwright available to Node, then run `node tests/browser.cjs` from this folder. Set `ALPHABETIC_PLAYWRIGHT` to a Playwright module directory if it is not installed locally. This is a test-suite requirement only; opening and using Alphabetic requires no package installation or internet connection.
+Parallel authors checked their own packs; additional internal reviewers checked selected content and shared software. This is AI-assisted internal review, not independent qualified professional validation.
 
-The browser test runs in an isolated temporary browser context and does not modify your normal browser's learning data. Its temporary screenshots and backup are placed in the operating system's temporary directory.
+- Human-context: corrected 576 self-assessment guides across 288 lessons so worked-case conclusions cannot replace evidence for new learner scenarios.
+- English: verified 72 choice keys/source mappings; corrected 24 position-dependent explanations after option rotation, an invented cause, and a deadline wording change that altered meaning.
+- Mathematics/physics/chemistry: second reviewer checked 216 worked cases and practice prompts, 177 numerical keys, 39 choice keys and 21 plotted series. Clarified ambiguous quadratic-root wording. Physical-course correct-choice positions now vary without altering intended answers.
+- Biology/medicine: critical-term scan across 144 lessons plus selected mechanism, study-design and evidence deep reads. Added a case-control selection-time qualifier. This was not a complete sentence-by-sentence clinical fact audit.
+- Life/computing/practical: checked 288 rotated choice keys, 72 checkpoint groups, selected arithmetic/path examples, source scope and practical reference anchors. Expanded thin explanations and short feedback.
+- Engineering: completed and reviewed defined conceptual pathways, measurement assumptions, safety boundaries, diagrams and question structures.
 
-## Interface refinement — passed
+Code review fixed in-flight reset/import record resurrection, stale-tab protection for course and reference data, misleading save/import status, durable notes leaking into temporary mode after a queued save, stale self-review indicators, fresh review-cycle checks, numeric parsing, actual backup replacement, current-cache verification, diagram reflow, tablet-header overflow and keyboard filter focus. Research logs give more precise consultation and review limits.
 
-The completed refinement was checked with `tests/polish.cjs` in Edge:
+## Reproduce
 
-- Bundled Nunito is actually loaded, including in the direct-file edition and after an offline reload. Headers use the stronger variable weight range.
-- All 13 subject icons and all five primary navigation icons render from the original SVG family. Custom tooltips replace native icon-button titles.
-- Learning-level and letter changes preserve browsing context. The comparison dock opens the selected ideas in the comparison workspace.
-- Reduced-motion preference disables reader and backdrop animation; changing the preference also cancels active movement.
-- The mobile drawer has a backdrop, focus containment, Escape dismissal, and an inert closed state.
-- Library, Connections, Compare, Practice, and Saved have no horizontal document overflow at 320, 390, 768, 1024, and 1440 pixels. The data dialog also fits at 320 pixels.
-- Offline navigation handles hash routes and query-string preview URLs. Typography and icons remain available without the network.
-- No page-level JavaScript errors were observed during the completed refinement suite.
+```sh
+npm test
+python -m py_compile serve.py
+python serve.py --no-browser
+```
 
-The main workflow regression suite was rerun for the refined edition. JavaScript syntax and dependency-free content integrity checks are also included in the GitHub workflow. That workflow's remote result is separate from the local browser evidence above.
+In another terminal with optional Playwright available to Node and Edge installed:
 
-Run the optional refinement suite with `node tests/polish.cjs` after making Playwright available, using the same setup as the main browser suite. Normal app use remains dependency free.
+```sh
+node tests/browser.cjs
+node tests/polish.cjs
+node tests/learning.cjs
+```
 
-## Limits of validation
+Set `ALPHABETIC_PLAYWRIGHT` to its module directory if needed. The learning suite also accepts `ALPHABETIC_URL` and `ALPHABETIC_BROWSER`. These are development dependencies only. Suites use isolated browser contexts and temporary backups. Release checking uses the strict default; `--partial` is only for authoring incomplete packs.
 
-- Automated workflows were tested in Edge, not every browser or operating system. Other modern browsers are expected to support the standards used, but were not verified here.
-- Screen-reader use, full WCAG conformance, app installation prompts, and long-duration storage behavior were not independently audited.
-- Notes use unencrypted local browser storage, not cross-device sync. Storage permission and capacity remain browser controlled.
-- Practice checks recognition and provides feedback; scores are not evidence of professional competence or deep subject mastery.
-- The concise AI-assisted educational notes have not undergone independent expert editorial review. This is a broad learning companion, not an exhaustive textbook library. Medical and legal applicability requires current professional and jurisdiction-specific context.
+## Remaining limitations
+
+- Independent subject/editorial review, learner trials, screen-reader/full WCAG audit and wider browser/device testing are pending.
+- Advanced pathways have defined scope; they are not exhaustive university curricula. Reading and practice do not certify mastery or professional competence.
+- Medical, legal, financial, engineering and practical material uses educational models with applicability limits, not individualized advice or safety-critical approval.
+- Offline content does not update itself. Research logs distinguish public-overview scope checks from deeper consultation and unavailable pages. Optional publisher links may change.
+- Browser persistence, quotas, private mode and file-origin behavior vary. Same-note conflicts use timestamps; local-storage fallback has weaker concurrent-write guarantees than IndexedDB. Recovery journaling is best-effort, not collaborative editing.
+- Local notes/backups are unencrypted; no cross-device sync exists. Review intervals are fixed optional heuristics. Open-ended work requires self-assessment.

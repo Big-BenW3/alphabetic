@@ -1,36 +1,52 @@
 # Working on Alphabetic
 
-The app is deliberately dependency free. Keep the downloaded folder usable directly through `index.html`, as well as through the optional localhost server.
+Keep `index.html` usable directly and through the loopback server. Normal use requires no installation, external service, account, or paid API. ECharts and the font are vendored assets, not network dependencies.
 
-## File map
+## Owning files
 
 | File | Responsibility |
 | --- | --- |
-| `content.js` | Subject metadata, 338 concept notes, three level names, connections, reference links. |
-| `app.js` | Navigation, reading, practice, local data, backup validation, motion, and interaction behavior. |
-| `icons.js` | Original SVG paths and decoration of interface controls. Teaching and notebook text must remain literal. |
-| `styles.css` | Base layout and component styles. |
-| `polish.css` | Bundled typography, refined components, responsive adjustments, custom scrolling, and motion styling. |
-| `sw.js` | Same-origin offline cache. |
-| `serve.py` | Optional loopback-only Python preview server. |
-| `tests/` | Content integrity and optional browser workflow checks. |
+| `content.js` | 13 subject records, 338 A–Z concepts, three reading levels, introductory connections. |
+| `courses/physical.js` | Mathematics, physics, chemistry, engineering courses. |
+| `courses/life-computing.js` | Biology, medicine, computing, practical life courses. |
+| `courses/human-context.js` | Arts, humanities, law, business courses. |
+| `courses/english.js` | Three English communication courses. |
+| `learning.js` / `learning.css` | Guided learning routes, practice, review, charts, notebooks, projects, course storage. |
+| `app.js` | Shared shell, reference routes, comparisons, reference storage and backup integration. |
+| `icons.js`, `styles.css`, `polish.css` | Original SVG family, base layout, typography and interaction refinements. |
+| `offline-manifest.js`, `sw.js` | Shared release/asset list and same-origin offline delivery. |
+| `research/` | Curriculum contract, consulted-source scope, review observations and unavailable checks. |
+| `tests/` | Dependency-free integrity/unit tests and optional browser suites. |
+| `serve.py` | Optional Python standard-library loopback preview. |
 
-## Editing teaching material
+## Curriculum changes
 
-Each subject has one A–Z row per letter. Preserve four pipe-delimited fields: title, core explanation, worked application, and deeper analysis. Keep letter identities stable because notebooks and bookmarks refer to those IDs. Avoid pipe characters inside field text unless the parser is updated too.
+Course JavaScript packs are canonical, readable structured content and use no runtime generator. Keep stable course, module, lesson, and question IDs: learner data refers to them. Removing or renaming IDs requires a migration rather than silently invalidating notebooks and backups. See [research/CURRICULUM-CONTRACT.md](research/CURRICULUM-CONTRACT.md).
 
-Check examples, units, assumptions, and counterexamples. Distinguish correlation from causation, a model from reality, and educational explanations from professional advice. Medicine and law require particular care about uncertainty, applicability, jurisdiction, and current evidence. Add precise sources for substantive revisions and do not imply expert review that did not occur.
+Each course has six modules with four distinct lessons, outcomes, recommended prerequisites, at least three scoped sources, integrated checkpoints, and an application project. Each lesson needs an objective, two explanatory sections, a worked case with three or more steps, a misconception/correction, two meaningful activities, a useful visual and text alternative, explained reference connections, recap, transfer task, and source IDs.
 
-## Interaction quality
+The automated 180-word minimum counts teaching and worked reasoning without counting a duplicated lead. It is a completeness floor, not an editorial quality score. Avoid padding, interchangeable templates, duplicated paragraphs, and invented empirical data. Check units, calculations, scope, counterexamples, and the relationship between visual and explanation. Numeric models must state assumptions. Flow arrows must explain their meaning; intentional feedback is valid, but prerequisites must remain acyclic.
 
-Use the shared SVG family rather than Unicode characters as interface icons. Give icon-only controls accessible names. Preserve keyboard focus and browsing position when replacing content. Motion should support orientation and feedback, use transform/opacity, remain short, and respect reduced-motion preferences even when the preference changes during an animation.
+Choice explanations must identify meaning or exact wording, never positions that become wrong after rotation. All distractors need plausible distinctions. Reflection model answers are comparisons and rubric guides, not automatic grades. A worked-case verdict does not answer an invented learner scenario. Review stamps must reset when a submitted response changes.
 
-Notes and imported data are untrusted text. Render them with escaping or text nodes, validate backup schemas, and keep user data local. Never place study notes, backup files, credentials, or generated browser profiles in the repository.
+Record what a source actually supports. A course-description page can establish scope but cannot stand in for independent review of all detailed claims. Do not copy protected prose, exercises, figures, or music. Preserve asset-specific licensing records. Keep source-informed review labels until a documented independent review justifies changing them.
 
-## Before committing
+Health, law, finance, engineering, and household safety require particular attention to applicability, uncertainty, current guidance, and professional boundaries. Avoid individualized advice, dosing, hazardous DIY instructions, or certification claims. English remains the only language pathway unless product scope explicitly changes.
 
-1. Run `node --check app.js`, `node --check icons.js`, and `node tests/content.cjs`.
-2. For behavior changes, run the relevant optional browser suite against a local preview.
-3. Check keyboard use, dark mode, reduced motion, and 320-pixel layouts.
-4. Confirm new assets are bundled and included in the service worker cache list. Keep asset versions and the cache readiness check in sync.
-5. Update the README and validation record to match the evidence actually collected.
+The original A–Z records use four pipe-delimited fields. Avoid unescaped pipes and preserve the subject/letter IDs. The three reading levels are short variants of the same reference concept, not additional course lessons.
+
+## Interaction and persistence
+
+Use the custom SVG family for interface icons; preserve literal educational and notebook text. Keep accessible names, keyboard focus, focus containment, reduced motion, responsive layouts, and scroll context. New diagrams need text alternatives; numerical charts need data tables and provenance. Avoid document-level horizontal overflow; tables may use contained custom-styled scrolling.
+
+Treat all notes/imported strings as untrusted text. Escape rendered strings, validate ownership and schemas, and re-evaluate imported answer correctness. Keep learner data local. Do not commit real notes, backups, browser profiles, or credentials.
+
+Course writes use an IndexedDB transaction, timestamp merges, a generation guard against in-flight reset/import acknowledgments, and epochs to reject stale-tab resurrection. Preserve these invariants when changing storage. A failed save must not be reported as durable success. Temporary mode must not write new learning into durable reference or course records.
+
+## Verification and releases
+
+1. Run `npm test` and `python -m py_compile serve.py`.
+2. Run relevant browser suites for behavioral changes, including immediate reload, actual changed-state backup replacement, two-tab storage, temporary mode, offline reload, keyboard/reduced motion, dark mode, and 320–1440-pixel layouts.
+3. Review factual cases and code logic separately from structural validation. Keep review limits explicit.
+4. Bump all release references and the shared offline asset list for runtime changes. Verify installation of every current asset before announcing offline readiness.
+5. Update README, course catalog, validation record, third-party attribution, and release report to reflect actual evidence. Do not claim a remote CI result for changes not pushed.

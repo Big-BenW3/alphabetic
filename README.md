@@ -2,78 +2,71 @@
 
 **A little further, every day.**
 
-Alphabetic is a self-contained, interactive A–Z knowledge library for curious minds. Explore 13 fields through clear explanations, practical examples, deeper questions, and connections between disciplines. Build a personal notebook, compare ideas, and practice recalling what you learn—all offline.
+Alphabetic is a free-to-use, account-free offline learning workspace: guided courses, an A–Z reference library, worked examples, practice, and a personal notebook. It connects ideas across 13 subjects and lets learners enter any course directly. No enrollment, identity, subscription, paid API, analytics, or runtime AI service is involved.
 
-![Alphabetic desktop workspace](preview-desktop.png)
+![Alphabetic learning desk](preview-desktop.png)
 
-No installation, build step, account, paid API, CDN, remotely loaded font, analytics, or runtime content generation. The rounded Nunito typeface and custom SVG icon family are bundled with the app.
+## Open it
 
-## Open the library
+Open `index.html` in a modern browser. Keep the entire folder together; the courses, Nunito font, SVG icons, and Apache ECharts are bundled. No build or package installation is required. File-origin storage varies between browsers, so export backups.
 
-**Simplest:** open `index.html` in a modern browser. All content and learning features are bundled and work with no internet connection. Local-file browser storage behavior varies; export backups regularly.
-
-**Local app mode:** run `Start.cmd` on Windows with Python installed, or run:
+For a stable local address, run `Start.cmd` on Windows with Python installed, or:
 
 ```sh
 python serve.py
 ```
 
-Open **http://127.0.0.1:4173/**. The server binds only to your computer. Keep its terminal open while using the preview, or allow the browser to finish caching the app for offline reopening at the same address. Use `python serve.py --port 4174` to select a different port. Each address has its own browser storage. Stop the server with Ctrl+C.
+Open **http://127.0.0.1:4173/**. The optional Python standard-library server binds only to loopback. Stop with Ctrl+C. Use `python serve.py --port 4174 --no-browser` for another port; each address has separate browser storage. **Offline & data** reports when the current edition has finished caching. Keep the server running until then. The downloaded folder is also a complete offline edition.
 
-The optional service worker caches the app shell and all learning material. See **Offline & data** for cache and storage status. The complete downloaded folder remains the most portable offline edition. Keep its files together.
+## What learners can do
 
-## What is included
+- Follow **39 courses** across 13 subjects, with Foundations, Intermediate, and Advanced pathways for each. Each course has six modules and **24 lessons**: **936 original lessons**, 234 module checkpoints, and 39 application projects.
+- Read an explanation, inspect a worked case with at least three reasoning steps, use a misconception correction, try two activities, and connect the lesson to reference concepts.
+- Explore **936 visuals**: original diagrams, tables, and numerical charts where quantities support a meaningful comparison. Illustrative values are labeled; chart data and diagram text remain available as alternatives.
+- Use scored choice/numerical checks with feedback and hints. Open responses, checkpoints, and project rubrics are explicitly self-assessed. Reading, correct practice, and self-review are distinct signals.
+- Revisit scored work through an optional local review queue. The fixed 1, 3, 7, and 21-day intervals are product heuristics, not evidence of mastery. Immediate correction does not count as delayed retrieval.
+- Search lessons and concepts together; follow lesson-to-reference links, reverse course links, recommended prerequisites, and connections between fields.
+- Browse the original **338 A–Z concepts** (26 per subject) through **1,014 short level-specific readings**, compare two readings, save bookmarks, and use the original recognition quizzes.
+- Keep lesson notes, project drafts, bookmarks, reading progress, and practice on the device. Export/import JSON backups, or use a temporary session that leaves durable progress untouched.
+- Use dark mode, responsive layouts, keyboard controls, custom SVG icons, bundled rounded typography, short transitions, and reduced-motion support.
 
-- 13 subjects: mathematics, physics, chemistry, biology, medicine, engineering, computer science, arts, humanities, law, languages, business, and practical life.
-- 26 concepts per subject, with no missing letters: **338 distinct concepts**.
-- Foundations, Intermediate, and Advanced readings for every concept: **1,014 level-specific readings**. Levels revisit the same concepts with different emphases; they are not 1,014 different topics.
-- Approximately 15,500 words of original explanations, applications, and deeper analysis, plus subject-specific reflection prompts.
-- Global full-text search, letter filtering, direct reading links, previous/next reading navigation, and continue reading.
-- 12 curated connections explaining both useful similarities and limits of analogies.
-- A two-reading comparison tray and automatically saved comparison reflections.
-- Five-question practice rounds at each level, randomized choices, corrective explanations, review links, results, and local practice history.
-- Per-level bookmarks, reading progress, and personal notebooks.
-- Dark mode, responsive navigation, native modal dialogs, keyboard focus indicators, reduced-motion support, and the `/` search shortcut.
-- Rounded variable typography, stronger heading hierarchy, custom SVG icons and tooltips, quiet custom scrollbars, sliding learning tabs, and short page/reader transitions.
-- Letter and level changes preserve browsing position. A floating comparison tray takes selected ideas directly into the comparison workspace. The mobile drawer includes a backdrop, focus containment, and Escape dismissal.
-- Validated JSON backup export/import with a review step before replacement, and a separate confirmation before clearing local data.
+Subjects: mathematics, physics, chemistry, biology, medicine, engineering, computer science, arts, humanities, law, business, practical life, and languages. **English is the only language pathway.** The other subjects also use English as the teaching language. See [COURSE-CATALOG.md](COURSE-CATALOG.md) for course titles and outcomes.
 
-## A productive reading session
+## A useful learning session
 
-Choose a subject and a level. Select any letter, or browse the entire collection. Open a concept, explain it in your notebook, and mark that reading as read. Use the heart to bookmark that level and ◫ to add it to the comparison tray. **Connections** gives you ready-made cross-field pairs. **Practice** checks recognition of core models, applications, or limitations according to the chosen level.
-
-Notes save on each edit. Bookmarks and read status are separate for each level. The comparison tray holds two readings; remove an existing one to choose another. Incomplete quiz rounds remain available while navigating within the current page session, but are not persisted after reload. The latest 100 completed rounds are stored.
+Choose a course and inspect its outcomes and recommended preparation. Read the model, try to explain the worked case before opening practice, and compare your reasoning with the feedback. Add a note that uses your own example. Follow a reference connection, then return to the course. Use module checkpoints and the final project to apply ideas across lessons. All lessons remain accessible regardless of progress or practice results.
 
 ## Data and privacy
 
-The app stores learning data under `alphabetic.v1` in this browser's local storage. It sends no learning data to any service. The localhost preview has ordinary local request logs. Optional reference links open external sites only when clicked.
+The original reference notebook uses local storage key `alphabetic.v1`, plus an `alphabetic.reference.epoch` marker to prevent stale tabs from restoring replaced notes. Reference saves remain snapshots rather than per-note cross-tab merges. Course work normally uses IndexedDB database `alphabetic-learning`, store `state`, key `progress`; local storage is a fallback. A small recovery journal (`alphabetic.learning.draft`) helps retain edits across immediate reloads. No learner data is sent to a backend.
 
-Private browsing, clearing site data, switching browsers, changing the server address, or moving the file edition can affect access to stored data. Use **Offline & data → Export backup** to keep or transfer a copy. Imports are schema-checked, limited to 3 MB, and require confirmation before replacing current data. Browser storage is not encrypted; avoid putting sensitive information in study notes.
+Course saves merge timestamped records to preserve different lessons edited in two tabs. This is not collaborative editing: simultaneous edits to the same note use the newer timestamp. A reset or import advances a storage epoch; a stale tab cannot silently restore replaced course records. Export that tab’s work before reloading if warned. Local-storage fallback does not provide the same cross-tab transaction guarantees as IndexedDB.
 
-If storage is blocked or full, the app keeps the current session in memory and announces the problem. Export before closing. Export files themselves contain your notes and should be kept appropriately.
+Temporary mode keeps new work in memory; reload discards that temporary work while retaining temporary mode. Returning restores saved learning. Export before leaving a temporary session if you want to keep its work. A temporary-mode flag in session storage is not an identity or account.
 
-## Editorial scope
+Backups include reference and course data and are limited to **20 MB** on import. They are schema-checked before confirmation; scored answers are re-evaluated rather than trusting imported correctness. An older reference-only backup leaves course work unchanged. A current backup replaces its included course state. Export first if both copies matter. Clearing data requires a separate confirmation.
 
-This is a concise interdisciplinary study companion, not a complete textbook collection, professional course, clinical tool, legal adviser, or accredited assessment. Advanced readings introduce assumptions and caveats rather than providing graduate-level coverage of every subject. Quizzes are recognition checks and do not establish mastery or professional competence.
+Browser cleanup, private browsing, changing addresses, moving the file edition, and storage limits can affect retention. Notes and backups are unencrypted and accessible to people sharing the browser profile. If saving fails, the app reports it; export before closing. Optional source links require internet and use the publisher’s site. Learning does not require those links.
 
-Content was written with AI assistance and has not undergone external expert review. There is no live retrieval or automatic updating. Medical notes avoid diagnosis, treatment instructions, and dosing. Legal notes are comparative and commonly use common-law examples; governing rules vary by jurisdiction and date. Practical safety-sensitive material points to qualified help or current local guidance.
+## Educational scope and review status
 
-Background checks used for medical evidence framing and legal jurisdiction:
+Every course is a **Source-informed draft**. Original AI-assisted teaching was checked against the linked professional, academic, public-sector, or standards sources and reviewed internally for content and software consistency. Independent subject, instructional, learner, and accessibility review remains pending. Bibliographic scope checks are not a claim that a publisher verified every lesson.
 
-- [MedlinePlus: Understanding Medical Research](https://medlineplus.gov/understandingmedicalresearch.html)
-- [Cornell LII: Jurisdiction](https://www.law.cornell.edu/wex/jurisdiction)
-- [Cornell Wex: Educational scope](https://www.law.cornell.edu/wex/index)
+Each 24-lesson course has a defined scope. “Advanced” means the advanced pathway within this introductory interdisciplinary product; it does not imply complete university, graduate, or professional coverage. This is not an accredited qualification, clinical tool, legal adviser, engineering approval, or individualized financial advice. Scores and reading completion do not establish competence.
 
-These are optional online references. They are not bundled publications and do not represent a source-by-source review of every note.
+Medical lessons teach mechanisms and evidence rather than diagnosis, treatment, or dosing. Legal lessons distinguish jurisdiction and context. Engineering and practical examples use conceptual, fictional, or low-risk scenarios; they do not certify structures or direct hazardous repairs. Numerical models state assumptions and distinguish illustrative inputs from measurements.
 
-## Implementation
+Sources, consultation scope, licensing notes, and review limits are visible in each course. Research logs live in [research/](research/). External books and publications are not bundled, and their licenses do not automatically apply to Alphabetic’s original material. The app contains no generated music or third-party recordings.
 
-Plain HTML, CSS, and JavaScript, with a small optional Python standard-library server. `content.js` contains the original teaching notes and connections; `app.js` implements navigation, reading, storage, comparisons, quizzes, and backups. `icons.js` defines the original SVG icon family, while `polish.css` contains the updated visual system and interaction styling. `fonts/` contains Nunito and its SIL Open Font License. `sw.js` provides same-origin cache-first offline delivery. `manifest.webmanifest` and `icon.svg` provide app metadata; browser installation availability varies. No dependency installation is required.
+## Implementation and maintenance
 
-When updating bundled files on a hosted installation, update the cache name in `sw.js`, its matching readiness check in `app.js`, and versioned asset URLs in both `index.html` and the service worker's file list. Export learning data before clearing site data. Keeping a stable origin preserves access to browser storage. The interface update keeps the existing `alphabetic.v1` learning-data schema, so existing notes and bookmarks remain compatible.
+Plain HTML/CSS/JavaScript with locally bundled Apache ECharts 6.0.0; no runtime dependency installation. `content.js` owns A–Z content. Four `courses/*.js` packs own the canonical course records. `learning.js` owns course routing, practice, notebooks, connections, and course persistence. `app.js` retains the reference library and shared interface. The service worker uses the release identifier and asset list in `offline-manifest.js`.
 
-See `VALIDATION.md` for the validation performed on this edition.
+When changing runtime assets, bump the release in `offline-manifest.js`, its versioned imports in `index.html` and `sw.js`, and all matching cached asset URLs. Keep the app at a stable origin to retain access to existing storage. Do not clear learner data to deploy an interface/content update. `alphabetic.v1` backups remain compatible.
 
-## Development
+```sh
+npm test
+python -m py_compile serve.py
+```
 
-Run `node tests/content.cjs` or `npm test` for dependency-free content checks. The optional browser suites require Playwright and Edge; see `VALIDATION.md`. No npm dependencies are required to run the app. See `CONTRIBUTING.md` for the file map and content-editing guidance, and `THIRD_PARTY.md` for font attribution.
+The dependency-free checks validate A–Z data, all courses, grading/storage logic, and offline assets. Optional browser checks require development-only Playwright and Edge; see [VALIDATION.md](VALIDATION.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for editing rules and [THIRD_PARTY.md](THIRD_PARTY.md) for bundled licenses.
