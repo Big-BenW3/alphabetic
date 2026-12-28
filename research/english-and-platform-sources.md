@@ -30,3 +30,16 @@ These references do not establish CEFR alignment, oral fluency, or accredited as
 Chart data must be labeled as illustrative when it is a teaching model. Empirical data require an identified source. Qualitative subjects use informative tables and diagrams rather than invented quantitative scores.
 
 - W3C WAI Understanding Use of Color and Understanding Keyboard were consulted on 26 December 2026 for the Advanced English accessibility lesson: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html and https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html. These informative explanations support concrete accessibility decisions; their presence does not establish WCAG conformance.
+
+## Second content review — 28 December 2026
+
+This AI-assisted review checked all 72 lesson multiple-choice prompts, four-option sets, answer keys, and explanations, alongside the teaching distinctions and worked examples. It is not independent qualified English-teaching review or a CEFR/proficiency validation.
+
+- Corrected 24 explanations that referred to the “first” or “second” option even though displayed options rotate. Feedback and misconception corrections now identify the actual wording, so the explanation remains true in the rendered order. All 72 answer keys matched the intended answer in the supplied contexts.
+- Corrected Intermediate lesson 19: a revision had asserted that a guide had clearer headings when the supplied observations established only fewer pages and faster lookup. The revised account preserves those observations and leaves the cause unestablished.
+- Corrected Advanced lesson 19: changing submission “on Friday” to “by Friday” could authorize earlier submission without evidence. The revision now preserves “on Friday” when that policy has been confirmed and explicitly distinguishes it from a deadline permitting earlier action.
+- Directly consulted British Council, [Talking about the past](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-past), for past reference points, past continuous/perfect contrasts, and finished-time expressions with present perfect. Added this specific source to the six relevant Foundation/Intermediate lessons. Only professional teaching sections were used for factual checks; user comments, source examples, exercises, and text were not incorporated.
+- Rechecked [W3C Understanding Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) directly for the distinction between a pointer gesture and an equivalent function. Advanced lesson 20 correctly requires a real operable alternative and testing; the reference does not establish conformance of this app.
+- Existing citations remain conceptual background and scoped source routes, not evidence that every lesson has been externally verified. Original fictional cases remain labeled. This pathway emphasizes written interpretation, grammar in context, and editorial communication; it does not provide recorded listening practice, evaluated speaking, or comprehensive language proficiency assessment.
+
+The authoring source and offline course export were kept in sync. No platform files were changed during this content review.

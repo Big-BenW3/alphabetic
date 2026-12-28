@@ -57,6 +57,15 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
         "scope": "Broad distinction among planning, drafting, and revising; original worked messages are authored separately.",
         "licenseNote": "Consulted as a professional reference for factual/conceptual checks. No source prose, exercises, images, or handout adaptations are bundled. Original examples and explanations.",
         "accessed": "2026-12-26"
+      },
+      {
+        "id": "bc-past",
+        "title": "Talking about the past",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-past",
+        "publisher": "British Council",
+        "scope": "Past simple, continuous and perfect reference viewpoints; present perfect and finished past-time expressions. Original examples only.",
+        "licenseNote": "Consulted as a professional reference for factual/conceptual checks. No source prose, exercises, images, or handout adaptations are bundled. Original examples and explanations.",
+        "accessed": "2026-12-28"
       }
     ],
     "modules": [
@@ -102,7 +111,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: When does the library open?",
-              "correction": "Only the first option asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose."
+              "correction": "Only “The library opens at ten” asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose."
             },
             "practice": [
               {
@@ -116,12 +125,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The library opens at ten."
                 ],
                 "answer": 3,
-                "explanation": "Only the first option asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose.",
+                "explanation": "Only “The library opens at ten” asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "When does the library open? — Only the first option asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose."
+                "misconception": "When does the library open? — Only “The library opens at ten” asserts the opening time. The others request information or confirmation; they can be grammatical while serving a different purpose."
               },
               {
                 "id": "languages-foundations-01-q2",
@@ -224,7 +233,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The dog followed the child.",
-              "correction": "The first ordinary declarative puts the child in subject position and the dog in object position. The second reverses the roles."
+              "correction": "The answer “The child followed the dog” puts the child in subject position and the dog in object position. “The dog followed the child” reverses the roles."
             },
             "practice": [
               {
@@ -238,12 +247,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The dog followed the child."
                 ],
                 "answer": 2,
-                "explanation": "The first ordinary declarative puts the child in subject position and the dog in object position. The second reverses the roles.",
+                "explanation": "The answer “The child followed the dog” puts the child in subject position and the dog in object position. “The dog followed the child” reverses the roles.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The dog followed the child. — The first ordinary declarative puts the child in subject position and the dog in object position. The second reverses the roles."
+                "misconception": "The dog followed the child. — The answer “The child followed the dog” puts the child in subject position and the dog in object position. “The dog followed the child” reverses the roles."
               },
               {
                 "id": "languages-foundations-02-q2",
@@ -1884,7 +1893,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-reference",
-              "bc-verbs"
+              "bc-verbs",
+              "bc-past"
             ],
             "recap": [
               "Tell a completed past event with an appropriate verb form and context.",
@@ -2005,7 +2015,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-reference",
-              "bc-verbs"
+              "bc-verbs",
+              "bc-past"
             ],
             "recap": [
               "Use common irregular forms without inventing an ed ending.",
@@ -2126,7 +2137,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-reference",
-              "bc-verbs"
+              "bc-verbs",
+              "bc-past"
             ],
             "recap": [
               "Use an ongoing past viewpoint to frame another event.",
@@ -2487,7 +2499,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The draft is a thing.",
-              "correction": "The first option states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible."
+              "correction": "The answer “Could you send the draft by noon tomorrow, please?” states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible."
             },
             "practice": [
               {
@@ -2501,12 +2513,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The draft is a thing."
                 ],
                 "answer": 2,
-                "explanation": "The first option states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible.",
+                "explanation": "The answer “Could you send the draft by noon tomorrow, please?” states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The draft is a thing. — The first option states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible."
+                "misconception": "The draft is a thing. — The answer “Could you send the draft by noon tomorrow, please?” states what to send and when. Its courteous framing does not remove the need to check that the deadline is feasible."
               },
               {
                 "id": "languages-foundations-18-q2",
@@ -3542,6 +3554,15 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
         "scope": "Reader orientation, stable topics, and explicit connections among ideas.",
         "licenseNote": "Consulted as a professional reference for factual/conceptual checks. No source prose, exercises, images, or handout adaptations are bundled. Original examples and explanations.",
         "accessed": "2026-12-26"
+      },
+      {
+        "id": "bc-past",
+        "title": "Talking about the past",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-past",
+        "publisher": "British Council",
+        "scope": "Past simple, continuous and perfect reference viewpoints; present perfect and finished past-time expressions. Original examples only.",
+        "licenseNote": "Consulted as a professional reference for factual/conceptual checks. No source prose, exercises, images, or handout adaptations are bundled. Original examples and explanations.",
+        "accessed": "2026-12-28"
       }
     ],
     "modules": [
@@ -3587,7 +3608,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: It mentions one torn cover.",
-              "correction": "The first summary accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage."
+              "correction": "The answer “It explains common causes of book damage and corresponding preventive measures” accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage."
             },
             "practice": [
               {
@@ -3601,12 +3622,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "It explains common causes of book damage and corresponding preventive measures."
                 ],
                 "answer": 3,
-                "explanation": "The first summary accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage.",
+                "explanation": "The answer “It explains common causes of book damage and corresponding preventive measures” accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "It mentions one torn cover. — The first summary accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage."
+                "misconception": "It mentions one torn cover. — The answer “It explains common causes of book damage and corresponding preventive measures” accounts for both the causes and preventive measures. A single example is too narrow, and the universal claim goes beyond the passage."
               },
               {
                 "id": "languages-intermediate-01-q2",
@@ -3950,7 +3971,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: “Everything is important.”",
-              "correction": "The first note preserves a specific claim, a location, and an open question. It separates recorded information from further investigation."
+              "correction": "The answer ““Capacity claim: 40 seats, section 2; check whether this includes accessible seating.”” preserves a specific claim, a location, and an open question. It separates recorded information from further investigation."
             },
             "practice": [
               {
@@ -3964,12 +3985,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "A colored mark with no identifiable passage or purpose."
                 ],
                 "answer": 0,
-                "explanation": "The first note preserves a specific claim, a location, and an open question. It separates recorded information from further investigation.",
+                "explanation": "The answer ““Capacity claim: 40 seats, section 2; check whether this includes accessible seating.”” preserves a specific claim, a location, and an open question. It separates recorded information from further investigation.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "“Everything is important.” — The first note preserves a specific claim, a location, and an open question. It separates recorded information from further investigation."
+                "misconception": "“Everything is important.” — The answer ““Capacity claim: 40 seats, section 2; check whether this includes accessible seating.”” preserves a specific claim, a location, and an open question. It separates recorded information from further investigation."
               },
               {
                 "id": "languages-intermediate-04-q2",
@@ -4219,7 +4240,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-time",
-              "bc-reference"
+              "bc-reference",
+              "bc-past"
             ],
             "recap": [
               "Explain a form choice through viewpoint rather than a cue-word shortcut.",
@@ -4356,7 +4378,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-time",
-              "bc-reference"
+              "bc-reference",
+              "bc-past"
             ],
             "recap": [
               "Compare a finished past occasion with a past-to-present perspective.",
@@ -4402,7 +4425,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: We arrived, and then the guide left.",
-              "correction": "Had left locates the departure before the past arrival reference point. The second option explicitly presents the reverse order."
+              "correction": "Had left locates the departure before the past arrival reference point. “We arrived, and then the guide left” explicitly presents the reverse order."
             },
             "practice": [
               {
@@ -4416,12 +4439,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The guide leaves after we arrive."
                 ],
                 "answer": 1,
-                "explanation": "Had left locates the departure before the past arrival reference point. The second option explicitly presents the reverse order.",
+                "explanation": "Had left locates the departure before the past arrival reference point. “We arrived, and then the guide left” explicitly presents the reverse order.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "We arrived, and then the guide left. — Had left locates the departure before the past arrival reference point. The second option explicitly presents the reverse order."
+                "misconception": "We arrived, and then the guide left. — Had left locates the departure before the past arrival reference point. “We arrived, and then the guide left” explicitly presents the reverse order."
               },
               {
                 "id": "languages-intermediate-07-q2",
@@ -4477,7 +4500,8 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             ],
             "sourceIds": [
               "bc-time",
-              "bc-reference"
+              "bc-reference",
+              "bc-past"
             ],
             "recap": [
               "Make relative event order explicit without unnecessary tense changes.",
@@ -4523,7 +4547,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The meeting is guaranteed regardless of venue availability.",
-              "correction": "The first option names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event."
+              "correction": "The answer “If the venue confirms today, we plan to meet there on Friday” names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event."
             },
             "practice": [
               {
@@ -4537,12 +4561,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "There may be a plan, and no condition can be identified."
                 ],
                 "answer": 0,
-                "explanation": "The first option names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event.",
+                "explanation": "The answer “If the venue confirms today, we plan to meet there on Friday” names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The meeting is guaranteed regardless of venue availability. — The first option names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event."
+                "misconception": "The meeting is guaranteed regardless of venue availability. — The answer “If the venue confirms today, we plan to meet there on Friday” names both the plan and its dependency. It does not convert a conditional intention into a guaranteed event."
               },
               {
                 "id": "languages-intermediate-08-q2",
@@ -5077,7 +5101,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: We have already tested every design.",
-              "correction": "The first option imagines a different time constraint and a possible consequence. It does not claim that the extra time exists."
+              "correction": "The answer “If we had more time, we could test another design” imagines a different time constraint and a possible consequence. It does not claim that the extra time exists."
             },
             "practice": [
               {
@@ -5091,12 +5115,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The tests finished yesterday."
                 ],
                 "answer": 0,
-                "explanation": "The first option imagines a different time constraint and a possible consequence. It does not claim that the extra time exists.",
+                "explanation": "The answer “If we had more time, we could test another design” imagines a different time constraint and a possible consequence. It does not claim that the extra time exists.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "We have already tested every design. — The first option imagines a different time constraint and a possible consequence. It does not claim that the extra time exists."
+                "misconception": "We have already tested every design. — The answer “If we had more time, we could test another design” imagines a different time constraint and a possible consequence. It does not claim that the extra time exists."
               },
               {
                 "id": "languages-intermediate-12-q2",
@@ -5646,7 +5670,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: They finished the task because they said so.",
-              "correction": "The first sentence reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution."
+              "correction": "The answer “On Monday, they said they would finish the task” reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution."
             },
             "practice": [
               {
@@ -5660,12 +5684,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The report must erase the original speaker."
                 ],
                 "answer": 0,
-                "explanation": "The first sentence reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution.",
+                "explanation": "The answer “On Monday, they said they would finish the task” reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "They finished the task because they said so. — The first sentence reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution."
+                "misconception": "They finished the task because they said so. — The answer “On Monday, they said they would finish the task” reports what was said. The others confuse a commitment with evidence that the action occurred or remove necessary attribution."
               },
               {
                 "id": "languages-intermediate-16-q2",
@@ -5839,7 +5863,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: I once bought a blue suitcase.",
-              "correction": "The first option supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition."
+              "correction": "The answer “Visitors confuse Rooms B and D because both signs show only small letters” supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition."
             },
             "practice": [
               {
@@ -5853,12 +5877,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Visitors confuse Rooms B and D because both signs show only small letters."
                 ],
                 "answer": 3,
-                "explanation": "The first option supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition.",
+                "explanation": "The answer “Visitors confuse Rooms B and D because both signs show only small letters” supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "I once bought a blue suitcase. — The first option supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition."
+                "misconception": "I once bought a blue suitcase. — The answer “Visitors confuse Rooms B and D because both signs show only small letters” supplies a concrete problem relevant to the recommendation. The others introduce an unrelated topic, an unsupported format rule, or circular repetition."
               },
               {
                 "id": "languages-intermediate-17-q2",
@@ -6085,7 +6109,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                 },
                 {
                   "label": "Make a deliberate language choice",
-                  "explanation": "Revise to “Users located the section faster with the revised guide, which was shorter and had clearer headings.” This preserves the observed association."
+                  "explanation": "Revise to “Users located the section faster with the revised guide, which had fewer pages. The cause of the improvement has not been established.” This preserves only the supplied observations; clearer headings remain a possible explanation to investigate, not an observed feature."
                 },
                 {
                   "label": "Check the effect in context",
@@ -6152,7 +6176,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                 ],
                 [
                   "Make a deliberate language choice",
-                  "Revise to “Users located the section faster with the revised guide, which was shorter and had clearer headings.” This preserves the observed association."
+                  "Revise to “Users located the section faster with the revised guide, which had fewer pages. The cause of the improvement has not been established.” This preserves only the supplied observations; clearer headings remain a possible explanation to investigate, not an observed feature."
                 ],
                 [
                   "Check the effect in context",
@@ -6218,7 +6242,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The method always helps everyone.",
-              "correction": "The first option retains the sample and observed count. The other options alter the population, replication claim, or result."
+              "correction": "The answer “In that trial, eight of twelve participants benefited from the method” retains the sample and observed count. The other options alter the population, replication claim, or result."
             },
             "practice": [
               {
@@ -6232,12 +6256,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "No participant benefited from the method."
                 ],
                 "answer": 0,
-                "explanation": "The first option retains the sample and observed count. The other options alter the population, replication claim, or result.",
+                "explanation": "The answer “In that trial, eight of twelve participants benefited from the method” retains the sample and observed count. The other options alter the population, replication claim, or result.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The method always helps everyone. — The first option retains the sample and observed count. The other options alter the population, replication claim, or result."
+                "misconception": "The method always helps everyone. — The answer “In that trial, eight of twelve participants benefited from the method” retains the sample and observed count. The other options alter the population, replication claim, or result."
               },
               {
                 "id": "languages-intermediate-20-q2",
@@ -6412,7 +6436,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Hello!!!!!!!!!!!!!!!!",
-              "correction": "The first identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate."
+              "correction": "The answer “Comments requested on project outline by Friday” identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate."
             },
             "practice": [
               {
@@ -6426,12 +6450,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Comments requested on project outline by Friday"
                 ],
                 "answer": 3,
-                "explanation": "The first identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate.",
+                "explanation": "The answer “Comments requested on project outline by Friday” identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Hello!!!!!!!!!!!!!!!! — The first identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate."
+                "misconception": "Hello!!!!!!!!!!!!!!!! — The answer “Comments requested on project outline by Friday” identifies the task, object, and requested timing. Its usefulness depends on the deadline being accurate and appropriate."
               },
               {
                 "id": "languages-intermediate-21-q2",
@@ -6654,7 +6678,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: I will guess without asking.",
-              "correction": "The first response states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty."
+              "correction": "The answer “Do you mean the red folder on the lower shelf?” states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty."
             },
             "practice": [
               {
@@ -6668,12 +6692,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Every file is necessarily the same."
                 ],
                 "answer": 1,
-                "explanation": "The first response states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty.",
+                "explanation": "The answer “Do you mean the red folder on the lower shelf?” states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "I will guess without asking. — The first response states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty."
+                "misconception": "I will guess without asking. — The answer “Do you mean the red folder on the lower shelf?” states a specific candidate referent that the speaker can confirm or correct. It reduces the relevant uncertainty."
               },
               {
                 "id": "languages-intermediate-23-q2",
@@ -7078,7 +7102,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The design prevents all errors in every venue.",
-              "correction": "The first claim stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording."
+              "correction": "The answer “Errors fell for the participating group in the tested task” stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording."
             },
             "practice": [
               {
@@ -7092,12 +7116,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Errors fell for the participating group in the tested task."
                 ],
                 "answer": 3,
-                "explanation": "The first claim stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording.",
+                "explanation": "The answer “Errors fell for the participating group in the tested task” stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The design prevents all errors in every venue. — The first claim stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording."
+                "misconception": "The design prevents all errors in every venue. — The answer “Errors fell for the participating group in the tested task” stays within the stated observation. Generalization may later be justified, but it is not supplied merely by confident wording."
               },
               {
                 "id": "languages-advanced-01-q2",
@@ -7198,7 +7222,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Every quiet room is cheaper than every noisy room.",
-              "correction": "The first bridge connects noise to the stated recording task. It does not claim that quietness resolves all other requirements."
+              "correction": "The answer “Lower background noise can help make the intended speech recording clearer” connects noise to the stated recording task. It does not claim that quietness resolves all other requirements."
             },
             "practice": [
               {
@@ -7212,12 +7236,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Every quiet room is cheaper than every noisy room."
                 ],
                 "answer": 2,
-                "explanation": "The first bridge connects noise to the stated recording task. It does not claim that quietness resolves all other requirements.",
+                "explanation": "The answer “Lower background noise can help make the intended speech recording clearer” connects noise to the stated recording task. It does not claim that quietness resolves all other requirements.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Every quiet room is cheaper than every noisy room. — The first bridge connects noise to the stated recording task. It does not claim that quietness resolves all other requirements."
+                "misconception": "Every quiet room is cheaper than every noisy room. — The answer “Lower background noise can help make the intended speech recording clearer” connects noise to the stated recording task. It does not claim that quietness resolves all other requirements."
               },
               {
                 "id": "languages-advanced-02-q2",
@@ -7438,7 +7462,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Assume the critic opposes all learning.",
-              "correction": "The first response engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits."
+              "correction": "The answer “Acknowledge the cost and compare feasible options against the stated access goals” engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits."
             },
             "practice": [
               {
@@ -7452,12 +7476,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Treat the existence of any cost as proof that every benefit is irrelevant."
                 ],
                 "answer": 0,
-                "explanation": "The first response engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits.",
+                "explanation": "The answer “Acknowledge the cost and compare feasible options against the stated access goals” engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Assume the critic opposes all learning. — The first response engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits."
+                "misconception": "Assume the critic opposes all learning. — The answer “Acknowledge the cost and compare feasible options against the stated access goals” engages the actual tradeoff. The other options misrepresent the critic or avoid evaluating the relationship between costs and benefits."
               },
               {
                 "id": "languages-advanced-04-q2",
@@ -7631,7 +7655,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Delete every qualification so the concept becomes misleading.",
-              "correction": "The first revision supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader."
+              "correction": "The answer “Define the term in context and show why it matters to the task” supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader."
             },
             "practice": [
               {
@@ -7645,12 +7669,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Define the term in context and show why it matters to the task."
                 ],
                 "answer": 3,
-                "explanation": "The first revision supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader.",
+                "explanation": "The answer “Define the term in context and show why it matters to the task” supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Delete every qualification so the concept becomes misleading. — The first revision supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader."
+                "misconception": "Delete every qualification so the concept becomes misleading. — The answer “Define the term in context and show why it matters to the task” supplies the missing bridge without discarding the concept’s accuracy or underestimating the reader."
               },
               {
                 "id": "languages-advanced-05-q2",
@@ -7889,7 +7913,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Perhaps there might be five delays, but scheduling certainly caused them.",
-              "correction": "The first separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove."
+              "correction": "The answer “The log records five delays; a scheduling change may have contributed” separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove."
             },
             "practice": [
               {
@@ -7903,12 +7927,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Every possible cause is equally established."
                 ],
                 "answer": 1,
-                "explanation": "The first separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove.",
+                "explanation": "The answer “The log records five delays; a scheduling change may have contributed” separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Perhaps there might be five delays, but scheduling certainly caused them. — The first separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove."
+                "misconception": "Perhaps there might be five delays, but scheduling certainly caused them. — The answer “The log records five delays; a scheduling change may have contributed” separates a stated observation from a tentative explanation. The others either reverse the warranted confidence or overstate what a count can prove."
               },
               {
                 "id": "languages-advanced-07-q2",
@@ -8204,7 +8228,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: The original study was verified because its title was seen.",
-              "correction": "The first sentence states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence."
+              "correction": "The answer “A summary reports the result; the underlying study was not inspected” states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence."
             },
             "practice": [
               {
@@ -8218,12 +8242,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "A summary reports the result; the underlying study was not inspected."
                 ],
                 "answer": 3,
-                "explanation": "The first sentence states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence.",
+                "explanation": "The answer “A summary reports the result; the underlying study was not inspected” states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "The original study was verified because its title was seen. — The first sentence states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence."
+                "misconception": "The original study was verified because its title was seen. — The answer “A summary reports the result; the underlying study was not inspected” states the actual source chain. The other choices confuse awareness of a source with inspection of its evidence."
               },
               {
                 "id": "languages-advanced-09-q2",
@@ -8446,7 +8470,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Give every claim exactly equal confidence regardless of evidence.",
-              "correction": "The first option evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence."
+              "correction": "The answer “Explain the differing quality and limits of the evidence for each relevant account” evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence."
             },
             "practice": [
               {
@@ -8460,12 +8484,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Assume a documented claim has no limitations."
                 ],
                 "answer": 1,
-                "explanation": "The first option evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence.",
+                "explanation": "The answer “Explain the differing quality and limits of the evidence for each relevant account” evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Give every claim exactly equal confidence regardless of evidence. — The first option evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence."
+                "misconception": "Give every claim exactly equal confidence regardless of evidence. — The answer “Explain the differing quality and limits of the evidence for each relevant account” evaluates support while retaining limitations. Fairness requires accurate representation, not automatic equality of confidence."
               },
               {
                 "id": "languages-advanced-11-q2",
@@ -8777,7 +8801,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: An unrelated person enjoys collecting stamps.",
-              "correction": "The first sentence keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities."
+              "correction": "The answer “The report was revised after the pilot” keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities."
             },
             "practice": [
               {
@@ -8791,12 +8815,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "The report was revised after the pilot."
                 ],
                 "answer": 3,
-                "explanation": "The first sentence keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities.",
+                "explanation": "The answer “The report was revised after the pilot” keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "An unrelated person enjoys collecting stamps. — The first sentence keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities."
+                "misconception": "An unrelated person enjoys collecting stamps. — The answer “The report was revised after the pilot” keeps the report as the topic and adds revision information. The others introduce unsupported shifts or generalities."
               },
               {
                 "id": "languages-advanced-13-q2",
@@ -9017,7 +9041,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Approval of revision implementation occurred.",
-              "correction": "The first sentence names the team and its action. The others add abstraction or remove responsibility without a stated reason."
+              "correction": "The answer “The review team approved the revised schedule” names the team and its action. The others add abstraction or remove responsibility without a stated reason."
             },
             "practice": [
               {
@@ -9031,12 +9055,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "A schedule-related approval situation existed."
                 ],
                 "answer": 1,
-                "explanation": "The first sentence names the team and its action. The others add abstraction or remove responsibility without a stated reason.",
+                "explanation": "The answer “The review team approved the revised schedule” names the team and its action. The others add abstraction or remove responsibility without a stated reason.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Approval of revision implementation occurred. — The first sentence names the team and its action. The others add abstraction or remove responsibility without a stated reason."
+                "misconception": "Approval of revision implementation occurred. — The answer “The review team approved the revised schedule” names the team and its action. The others add abstraction or remove responsibility without a stated reason."
               },
               {
                 "id": "languages-advanced-15-q2",
@@ -9576,7 +9600,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                 },
                 {
                   "label": "Make a deliberate language choice",
-                  "explanation": "If submission is due Friday, write “Submit by Friday the forms that the supervisor has signed.” A more natural revision can use two sentences to avoid crowding."
+                  "explanation": "If the confirmed policy requires submission on Friday, write “Submit the forms on Friday. The supervisor must have signed them before submission.” Do not change “on Friday” to “by Friday” unless the policy permits earlier submission; an editor must preserve the actual timing requirement."
                 },
                 {
                   "label": "Check the effect in context",
@@ -9643,7 +9667,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                 ],
                 [
                   "Make a deliberate language choice",
-                  "If submission is due Friday, write “Submit by Friday the forms that the supervisor has signed.” A more natural revision can use two sentences to avoid crowding."
+                  "If the confirmed policy requires submission on Friday, write “Submit the forms on Friday. The supervisor must have signed them before submission.” Do not change “on Friday” to “by Friday” unless the policy permits earlier submission; an editor must preserve the actual timing requirement."
                 ],
                 [
                   "Check the effect in context",
@@ -9905,7 +9929,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: More stuff",
-              "correction": "The first heading names the section’s function and subject. Generic labels provide little help in locating a specific kind of information."
+              "correction": "The answer “Limits of the pilot and unresolved questions” names the section’s function and subject. Generic labels provide little help in locating a specific kind of information."
             },
             "practice": [
               {
@@ -9919,12 +9943,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Limits of the pilot and unresolved questions"
                 ],
                 "answer": 3,
-                "explanation": "The first heading names the section’s function and subject. Generic labels provide little help in locating a specific kind of information.",
+                "explanation": "The answer “Limits of the pilot and unresolved questions” names the section’s function and subject. Generic labels provide little help in locating a specific kind of information.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "More stuff — The first heading names the section’s function and subject. Generic labels provide little help in locating a specific kind of information."
+                "misconception": "More stuff — The answer “Limits of the pilot and unresolved questions” names the section’s function and subject. Generic labels provide little help in locating a specific kind of information."
               },
               {
                 "id": "languages-advanced-21-q2",
@@ -10268,7 +10292,7 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
             },
             "misconception": {
               "claim": "Tempting alternative: Made it better.",
-              "correction": "The first entry identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label."
+              "correction": "The answer “Narrowed the claim to the tested group because the source did not cover other populations; checked against the result table” identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label."
             },
             "practice": [
               {
@@ -10282,12 +10306,12 @@ globalThis.ALPHABETIC_COURSES=(globalThis.ALPHABETIC_COURSES||[]).concat([
                   "Removed all qualifications without checking the source."
                 ],
                 "answer": 0,
-                "explanation": "The first entry identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label.",
+                "explanation": "The answer “Narrowed the claim to the tested group because the source did not cover other populations; checked against the result table” identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label.",
                 "hints": [
                   "Identify the audience, intended meaning, and the specific condition stated in the question.",
                   "Compare what each option actually says; grammatical form and communicative purpose both matter."
                 ],
-                "misconception": "Made it better. — The first entry identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label."
+                "misconception": "Made it better. — The answer “Narrowed the claim to the tested group because the source did not cover other populations; checked against the result table” identifies a problem, rationale, action, and verification. It makes the decision open to review rather than hiding it behind a quality label."
               },
               {
                 "id": "languages-advanced-24-q2",
