@@ -1,4 +1,4 @@
-name: Library checks
+name: Alphabetic integrity
 
 on:
   push:
@@ -20,7 +20,13 @@ jobs:
           node --check icons.js
           node --check content.js
           node --check sw.js
-      - name: Validate every A–Z collection
-        run: node tests/content.cjs
+          node --check learning.js
+          node --check offline-manifest.js
+          node --check courses/physical.js
+          node --check courses/life-computing.js
+          node --check courses/human-context.js
+          node --check courses/english.js
+      - name: Validate reference, curriculum, progress logic and offline assets
+        run: npm test
       - name: Check the optional local server
         run: python -m py_compile serve.py

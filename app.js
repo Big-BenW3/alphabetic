@@ -6,7 +6,7 @@ const byId = new Map(CONCEPTS.map(c=>[c.id,c]));
 const subjectById = new Map(SUBJECTS.map(s=>[s.id,s]));
 const keyOf = (id,level)=>`${id}:${level}`;
 const validKey = key=>typeof key==='string'&&/^[a-z]+-[A-Z]:[012]$/.test(key)&&byId.has(key.split(':')[0]);
-const emptyData = ()=>({version:1,theme:'light',bookmarks:[],learned:[],notes:{},compare:[],reflections:{},sessions:[],last:null});
+const emptyData = ()=>({version:1,epoch:0,theme:'light',bookmarks:[],learned:[],notes:{},compare:[],reflections:{},sessions:[],last:null});
 let storageAvailable=true,cacheReady=false,toastTimer,returnRoute='',readerKey=null,returnScroll=0;
 let inputMethod='pointer';
 const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,19 +65,28 @@ function validateData(input){
  });
  out.theme=input.theme==='dark'?'dark':'light';
  out.last=validKey(input.last)?input.last:null;
+ out.epoch=Number.isSafeInteger(input.epoch)&&input.epoch>=0?input.epoch:0;
  if(input.courseProgress!==undefined)out.courseProgress=validateLearningData(input.courseProgress);
  return out;
 }
 let data=emptyData();
 let storageMessage='';
-try{if(!temporaryLearning){const raw=localStorage.getItem('alphabetic.v1');if(raw)data=validateData(JSON.parse(raw));localStorage.setItem('alphabetic.probe','1');localStorage.removeItem('alphabetic.probe');}}
+try{if(!temporaryLearning){const raw=localStorage.getItem('alphabetic.v1');data=guardReferenceEpoch(raw?validateData(JSON.parse(raw)):emptyData());localStorage.setItem('alphabetic.probe','1');localStorage.removeItem('alphabetic.probe');}}
 catch(error){storageAvailable=false;storageMessage='Browser storage is unavailable or the saved data could not be read. Changes will last for this session; export a backup to keep them.';}
 const state={view:'library',subject:'math',level:0,letter:'all',savedTab:'bookmarks',quiz:null};
+function referenceEpochMarker(){const n=Number(localStorage.getItem('alphabetic.reference.epoch')||0);return Number.isSafeInteger(n)&&n>=0?n:0;}
+function guardReferenceEpoch(record){const epoch=referenceEpochMarker();return(record.epoch||0)<epoch?{...emptyData(),epoch}:record;}
+function replaceReferenceData(replacement){
+ if(temporaryLearning){data=replacement;updateCounts();return true;}
+ try{const raw=localStorage.getItem('alphabetic.v1'),stored=raw?JSON.parse(raw):null,epoch=Math.max(referenceEpochMarker(),data.epoch||0,Number.isSafeInteger(stored?.epoch)?stored.epoch:0)+1;data=replacement;data.epoch=epoch;localStorage.setItem('alphabetic.reference.epoch',String(epoch));storageMessage='';return persist();}
+ catch{data=replacement;storageAvailable=false;storageMessage='Reference data could not be replaced in browser storage. Export before closing.';toast(storageMessage);updateCounts();return false;}
+}
 function persist(){
- if(temporaryLearning){updateCounts();return;}
- try{localStorage.setItem('alphabetic.v1',JSON.stringify(data));storageAvailable=true;}
+ if(temporaryLearning){updateCounts();return true;}
+ let saved=false;
+ try{const raw=localStorage.getItem('alphabetic.v1'),stored=raw?JSON.parse(raw):null;if(Math.max(referenceEpochMarker(),stored?.epoch||0)>(data.epoch||0)){storageAvailable=false;const message='Reference learning was replaced in another tab. Export this tab’s work before reloading.';if(storageMessage!==message)toast(message);storageMessage=message;}else{localStorage.setItem('alphabetic.v1',JSON.stringify(data));storageAvailable=true;storageMessage='';saved=true;}}
  catch(error){storageAvailable=false;toast('Storage is full or blocked. Export a backup to keep this session.');}
- updateCounts();
+ updateCounts();return saved;
 }
 function toast(message){const el=$('#toast');el.innerHTML=icon(message.startsWith('Import failed')?'info':'check')+'<span>'+esc(message)+'</span>';el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3200);}
 function applyTheme(){document.body.dataset.themeSwitching='';document.body.classList.toggle('dark',data.theme==='dark');$('#theme-button').innerHTML=icon(data.theme==='dark'?'sun':'moon');$('#theme-button').setAttribute('aria-label',data.theme==='dark'?'Switch to light mode':'Switch to dark mode');$('meta[name="theme-color"]').content=data.theme==='dark'?'#131e31':'#365bea';document.dispatchEvent(new CustomEvent('alphabetic-theme'));requestAnimationFrame(()=>requestAnimationFrame(()=>delete document.body.dataset.themeSwitching));}
@@ -93,7 +102,7 @@ function updateCounts(){
 }
 function baseRoute(){return learningViews.has(state.view)?state.learningRoute||'home':`${state.view}/${state.subject}/${state.level}/${state.letter}`;}
 function go(view,subject=state.subject,level=state.level,letter='all'){
- const hash=`#${view}/${subject}/${level}/${letter}`;
+ const hash=learningViews.has(view)?`#${view}`:`#${view}/${subject}/${level}/${letter}`;
  if(location.hash===hash)route();else location.hash=hash;
 }
 function levelTabs(level,kind='collection'){
@@ -164,6 +173,7 @@ function render(){
  disposeLearningCharts();
  renderNav();
  if(learningViews.has(state.view)){renderLearningBackground();return;}
+ document.title=({library:'Explore A–Z',connections:'Introductory connections',compare:'Compare ideas',practice:'Quick recognition practice',saved:'Saved readings'}[state.view]||'Your library')+' — Alphabetic';
  const renderer={library:renderLibrary,connections:renderConnections,compare:renderCompare,practice:renderPractice,saved:renderSaved}[state.view];
  $('#main').innerHTML=(storageMessage?`<div class="storage-alert">${esc(storageMessage)}</div>`:'')+renderer();
 }
@@ -266,7 +276,7 @@ function renderSearch(){
  $('#search-results').innerHTML=`<div class="search-count">${lessons.length} course lessons · ${concepts.length} reference concepts${lessons.length>15||concepts.length>20?' · refine your search for more specific results':''}</div>${lessons.length?'<div class="search-group-label">Course lessons</div>':''}${lessons.slice(0,15).map(({course,lesson})=>`<a class="search-result" data-search-lesson="${lesson.id}" href="#lesson/${lesson.id}"><span class="letter-tile">${icon(course.subject)}</span><div><strong>${esc(lesson.title)}</strong><small>${esc(course.title)} / ${LEVELS[course.level]}</small><p class="excerpt">${esc(lesson.objective)}</p></div><span>${icon('arrow-up-right')}</span></a>`).join('')}${concepts.length?'<div class="search-group-label">Explore A–Z</div>':''}${concepts.slice(0,20).map(c=>`<button class="search-result" data-search-read="${c.id}:${state.level}"><span class="letter-tile">${c.letter}</span><div><strong>${esc(c.title)}</strong><small>${subjectById.get(c.subject).name} / ${c.letter}</small><p class="excerpt">${esc(c.core)}</p></div><span>${icon('arrow-up-right')}</span></button>`).join('')}${!lessons.length&&!concepts.length?'<div class="search-hint">No lessons or concepts match. Try a shorter phrase or a related idea.</div>':''}`;
 }
 function openSearch(){renderSearch();presentDialog($('#search-dialog'));$('#global-search').focus();}
-document.addEventListener('click',event=>{
+document.addEventListener('click',async event=>{
  const button=event.target.closest('button,a');if(!button)return;
  const d=button.dataset;
  if(d.close){dismissDialog($('#'+d.close));return;}
@@ -302,7 +312,7 @@ document.addEventListener('click',event=>{
   case 'export-data':exportData();break;
   case 'import-data':$('#import-file').click();break;
   case 'request-reset':$('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Clear your learning data?</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel">×</button></div><p>This removes all bookmarks, reading progress, notes, reflections, and completed practice results from this browser. Export a backup first if you want to keep them.</p><div class="button-row"><button class="button secondary" data-action="export-data">Export first</button><button class="button danger" data-action="confirm-reset">Clear learning data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;break;
-  case 'confirm-reset':{const theme=data.theme;data=emptyData();data.theme=theme;learningData=emptyLearningData();saveLearningNow();if(!temporaryLearning){try{localStorage.removeItem('alphabetic.learning.draft');}catch{}}state.quiz=null;persist();render();showInfo();toast('Learning data cleared.');break;}
+  case 'confirm-reset':{button.disabled=true;const theme=data.theme,referenceSaved=replaceReferenceData({...emptyData(),theme}),saved=await clearLearningProgress();state.quiz=null;go('home');showInfo();toast(saved&&referenceSaved?'Learning data cleared.':'Cleared in this tab. Browser storage failed; some saved data may remain.');break;}
   case 'cancel-data':showInfo();break;
  }
 });
@@ -333,9 +343,9 @@ $('#import-file').addEventListener('change',async event=>{
  try{
   if(file.size>20*1024*1024)throw Error('This file is too large. Choose an Alphabetic JSON backup under 20 MB.');
   pendingImport=validateData(JSON.parse(await file.text()));
-  $('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Review your backup.</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel import">×</button></div><p><strong>${esc(file.name)}</strong> contains ${pendingImport.bookmarks.length} bookmarks, ${pendingImport.learned.length} readings marked read, ${Object.keys(pendingImport.notes).length} notes, and ${pendingImport.sessions.length} practice results.</p><p>Importing replaces the current browser’s learning data. Export the current data first if you need both copies.</p><div class="button-row"><button class="button" id="confirm-import">Replace with this backup</button><button class="button secondary" data-action="export-data">Export current data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;
+  $('#info-dialog').innerHTML=`<div class="dialog-heading"><h2 id="info-title">Review your backup.</h2><button class="icon-button" data-close="info-dialog" aria-label="Cancel import">×</button></div><p><strong>${esc(file.name)}</strong> contains ${pendingImport.bookmarks.length} bookmarks, ${pendingImport.learned.length} readings marked read, ${Object.keys(pendingImport.notes).length} notes, and ${pendingImport.sessions.length} practice results.</p><p>${pendingImport.courseProgress?'The backup also includes '+Object.keys(pendingImport.courseProgress.entries).length+' course lesson records and '+Object.keys(pendingImport.courseProgress.projects).length+' project drafts. Import replaces both the reference and included course data.':'This reference-only backup replaces A–Z data and leaves course work unchanged.'} Export the current data first if you need both copies.</p><div class="button-row"><button class="button" id="confirm-import">Replace with this backup</button><button class="button secondary" data-action="export-data">Export current data</button><button class="text-button" data-action="cancel-data">Cancel</button></div>`;
   if(!$('#info-dialog').open)presentDialog($('#info-dialog'));
-  $('#confirm-import').addEventListener('click',()=>{data=pendingImport;if(data.courseProgress){learningData=data.courseProgress;delete data.courseProgress;saveLearningNow();}pendingImport=null;state.quiz=null;applyTheme();persist();render();showInfo();toast('Backup imported.');});
+  $('#confirm-import').addEventListener('click',async event=>{event.currentTarget.disabled=true;const imported=pendingImport;let saved=true;if(imported.courseProgress){const progress=imported.courseProgress;delete imported.courseProgress;saved=await replaceLearningProgress(progress);}saved=replaceReferenceData(imported)&&saved;pendingImport=null;state.quiz=null;applyTheme();render();showInfo();toast(saved?'Backup imported.':'Backup loaded in this tab, but storage failed. Export before closing.');});
  }catch(error){toast('Import failed: '+(error instanceof SyntaxError?'The file is not valid JSON.':error.message));}
 });
 document.addEventListener('pointerdown',()=>{inputMethod='pointer';},true);
@@ -364,5 +374,12 @@ iconObserver.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('hashchange',route);
 setSidebar(false);applyTheme();route();
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const keys=await caches.keys();cacheReady=keys.includes('alphabetic-v4');if($('#cache-status'))$('#cache-status').textContent='The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.';}).catch(()=>{if($('#cache-status'))$('#cache-status').textContent='Offline browser caching is unavailable. Use the downloaded file edition or keep the local preview server available.';});
+ navigator.serviceWorker.register(ALPHABETIC_OFFLINE.worker).then(async registration=>{
+  const worker=registration.installing||registration.waiting||registration.active;
+  if(!worker)throw Error('No offline worker.');
+  if(worker.state!=='activated')await new Promise((resolve,reject)=>{const changed=()=>{if(worker.state==='activated'){worker.removeEventListener('statechange',changed);resolve();}else if(worker.state==='redundant'){worker.removeEventListener('statechange',changed);reject(Error('Offline installation did not finish.'));}};worker.addEventListener('statechange',changed);changed();});
+  const cache=await caches.open(ALPHABETIC_OFFLINE.cache),files=await Promise.all(ALPHABETIC_OFFLINE.files.map(file=>cache.match(new URL(file,location.href).href)));
+  cacheReady=files.every(Boolean);if(!cacheReady)throw Error('Offline assets are incomplete.');
+  if($('#cache-status'))$('#cache-status').textContent='The app shell and all content are cached for offline use at this address. Keep this browser’s site data to retain the offline copy.';
+ }).catch(()=>{cacheReady=false;if($('#cache-status'))$('#cache-status').textContent='Offline browser caching is unavailable or incomplete. Use the downloaded file edition or keep the local preview server available.';});
 }

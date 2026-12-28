@@ -53,6 +53,8 @@ function decorateUI(root=document.body){
  for(const mark of marks){const name=mark.dataset.icon;mark.removeAttribute('data-icon');mark.innerHTML=icon(name);}
  const titled=[...(root.querySelectorAll?.('button[title]')||[])];if(root.matches?.('button[title]'))titled.unshift(root);
  for(const control of titled){control.dataset.tooltip=control.title;control.removeAttribute('title');}
+ const summaries=[...(root.querySelectorAll?.('summary')||[])];if(root.matches?.('summary'))summaries.unshift(root);
+ for(const summary of summaries)if(!summary.querySelector(':scope > svg')&&!summary.dataset.customChevron){summary.dataset.customChevron='true';summary.insertAdjacentHTML('afterbegin',icon('chevron-down','detail-chevron'));}
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const targets=[];
  while(walker.nextNode()){
   const node=walker.currentNode,parent=node.parentElement;

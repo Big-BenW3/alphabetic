@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'),storage=new Map(),messages=[];
+const context=vm.createContext({localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},data:{epoch:0,notes:{original:'keep'}},temporaryLearning:false,storageAvailable:true,storageMessage:'',emptyData:()=>({version:1,epoch:0,notes:{}}),updateCounts(){},toast:s=>messages.push(s)});
+vm.runInContext(source.slice(source.indexOf('function referenceEpochMarker()'),source.indexOf('function toast(')),context);
+const run=s=>vm.runInContext(s,context);
+assert.equal(run('persist()'),true);
+assert.equal(run(`replaceReferenceData({version:1,epoch:0,notes:{}})`),true);
+assert.equal(JSON.parse(storage.get('alphabetic.v1')).epoch,1);
+run(`data={epoch:0,notes:{original:'stale private note'}}`);
+assert.equal(run('persist()'),false,'stale tab cannot restore cleared reference notes');
+assert.equal(Object.keys(JSON.parse(storage.get('alphabetic.v1')).notes).length,0);
+// The independent epoch marker also invalidates an old write that raced a reset.
+storage.set('alphabetic.v1',JSON.stringify({epoch:0,notes:{original:'late stale snapshot'}}));
+assert.equal(run(`Object.keys(guardReferenceEpoch(JSON.parse(localStorage.getItem('alphabetic.v1'))).notes).length`),0);
+assert.equal(run(`replaceReferenceData({version:1,epoch:99999,notes:{imported:'intentional replacement'}})`),true);
+assert.equal(run('data.epoch'),2,'backup epochs do not control the current origin');
+assert.equal(run(`guardReferenceEpoch({epoch:2,notes:{fresh:'retained'}}).notes.fresh`),'retained');
+const durable=JSON.stringify([...storage]);run('temporaryLearning=true');
+assert.equal(run(`replaceReferenceData({epoch:0,notes:{temporary:'only'}})`),true);
+assert.equal(JSON.stringify([...storage]),durable,'temporary import/reset cannot advance durable marker');
+assert.ok(messages.some(s=>s.includes('another tab')));
+console.log('PASS reference reset/import epochs, stale-tab writes, late-snapshot load guard, legacy-compatible epochs and temporary boundaries');
